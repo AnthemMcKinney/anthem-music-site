@@ -1,0 +1,9 @@
+# Web/PWA 3.7.170: Custom Chord Progressions
+
+Production3.7.169 (`48610cf47e283bc70d627ec40cd9a381957a65f5`) reproduced the reported empty Custom card in mobile WebKit and Chromium: the outer card opened, while its nested editor remained closed with its summary hidden by existing CSS. The supplied iPhone screenshot showed the same result. This was reproducible with fresh assets, not just an old cache.
+
+Keep the nested builder open and the existing outer card as the sole visible disclosure. Ignore open descendants of closed details when computing Chords scroll state; offsetParent alone does not establish disclosure visibility. No CSS redesign, chord data, audio, storage or Android change. Existing custom edits remain in page memory: Save and Add survive collapse/reopen, but reload retains the existing fresh-default behavior. No persistence feature was added or removed.
+
+Validation:156 unit tests and33-page Astro build pass. Actual control interaction in Chromium and Windows WebKit at320/390/1280px passes: open editor, change chord/duration, Save, Add, Settings, collapse/reopen, unchanged saved in-page sequence, collapsed scroll state, below-fold scrolling, no horizontal overflow, reload and reopen editor. At390px all five Guitar/baritone/standard General/Youth courses pass. Phone and desktop screenshots inspected. Tests enter through Tuner → Chords → Practice, not direct DOM opening. No physical iPhone test or WindowsWebKit audio claim.
+
+Release identifiers: Beta3.7.170, web-170-final entry/module/style URLs, anthem-music-3.7.170 cache. Runtime fix is two scoped changes in tuner/chords.js. Remote main must still equal the baseline before ordinary fast-forward push. After deployment, verify exact public source and fresh/mobile entry plus a browser warmed on actual production3.7.169, updating without clearing data and reopening the editor offline. Baseline remains available for rollback; rollback would require coherent fresh cache keys.
