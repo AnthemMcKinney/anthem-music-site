@@ -55,6 +55,30 @@ const announcement = {
 };
 ---
 <Base path="/">
+  <aside class="recital-banner" id="winter-recital-banner" aria-label="Winter recital announcement" hidden>
+    <p class="container">
+      <strong>Anthem Music Winter Recital</strong>
+      <time datetime="2026-12-05T18:00:00-06:00">Saturday, Dec. 5 at 6 p.m.</time>
+    </p>
+  </aside>
+  <script is:inline>
+    (function () {
+      const banner = document.getElementById("winter-recital-banner");
+      if (!banner) return;
+      // December 5, 7:30 p.m. in McKinney (Central Standard Time).
+      const expiresAt = Date.parse("2026-12-05T19:30:00-06:00");
+      let timer;
+      function refreshBanner() {
+        clearTimeout(timer);
+        const remaining = expiresAt - Date.now();
+        banner.hidden = remaining <= 0;
+        if (remaining > 0) timer = setTimeout(refreshBanner, Math.min(remaining, 2147483647));
+      }
+      refreshBanner();
+      window.addEventListener("pageshow", refreshBanner);
+      document.addEventListener("visibilitychange", refreshBanner);
+    })();
+  </script>
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
@@ -266,6 +290,9 @@ const announcement = {
 </Base>
 
 <style>
+  .recital-banner { background: var(--navy); color: var(--cream); }
+  .recital-banner p { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 .75rem; margin: 0 auto; padding-block: .55rem; text-align: center; font-size: .9375rem; line-height: 1.5; }
+  .recital-banner time { white-space: nowrap; }
   .hero { background: linear-gradient(180deg, var(--cream-soft) 0%, var(--white) 100%); padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(3rem, 6vw, 5rem); }
   /* Asymmetric split: image dominant (right ~58%), copy left (~42%) */
   .hero-grid { display: grid; grid-template-columns: 42fr 58fr; gap: clamp(1.5rem, 3.5vw, 3rem); align-items: center; }
