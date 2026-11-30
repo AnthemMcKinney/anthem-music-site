@@ -26,6 +26,15 @@
  body[data-view=chords] .objective-chords-card{max-width:740px}
 }
 
+/* Share the wide Scales layout: equal card heights without scaling the contents. */
+@media(min-width:1440px){
+ body[data-view=chords] .objective-panel.objective-with-practice:not([hidden]){display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);gap:14px 16px;align-items:stretch}
+ body[data-view=chords] .objective-with-practice > .objective-heading-area{grid-column:1/-1;margin-bottom:0}
+ body[data-view=chords] .objective-with-practice > .objective-chords-card{box-sizing:border-box;width:100%;max-width:none;margin:0;min-width:0}
+ body[data-view=chords] .objective-with-practice > .objective-practice-card-stack{min-width:0}
+ body[data-view=chords] .objective-with-practice > .objective-practice-card-stack:has(> details:not([open])){align-self:start}
+}
+
 /* Roomy shells retain the same inset on both sides; phone gutters stay compact. */
 @media(min-width:741px){.app-shell>header{padding-inline:16px}}
 @media(min-width:1100px){.metronome-options,.metronome-options[hidden]{padding-inline:22px}.metronome-options .accent-option{box-sizing:border-box;width:100%}}

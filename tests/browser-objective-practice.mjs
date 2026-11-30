@@ -4,8 +4,8 @@ const base=process.env.BASE_URL||'http://127.0.0.1:4385/tuner/';
 const expected={one:75,two:80,three:85,four:95};
 const engine=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});
 try{
- for(const width of [360,1280,1475]){
-  const page=await engine.newPage({viewport:{width,height:width===1475?775:844},isMobile:width===360,hasTouch:width===360});
+ for(const width of [360,1280,1439]){
+  const page=await engine.newPage({viewport:{width,height:width===1439?775:844},isMobile:width===360,hasTouch:width===360});
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
   await page.goto(base);
@@ -72,7 +72,7 @@ try{
    assert.equal(details.custom,1);
   }
   const guitarPlans={
-   one:{pairs:[['g','cadd9'],['g','d']],loops:[['g','cadd9','g','d'],['g','cadd9','em','d']],shapes:['g','cadd9','d','em']},
+   one:{pairs:[['g','cadd9'],['g','d'],['em','d']],loops:[['g','cadd9','g','d'],['g','cadd9','em','d']],shapes:['g','cadd9','d','em']},
    two:{pairs:[['e','am'],['am','c'],['em','c']],loops:[['g','em','c','g']],shapes:['e','am','c']},
    three:{pairs:[['a','d'],['dm','am'],['c','f']],loops:[['c','f','e','am']],shapes:['a','dm','f']},
    four:{pairs:[['b','e'],['b7','em'],['bm','a'],['f-sharp','b'],['f-sharp-minor','d']],loops:[],shapes:['b','b7','bm','f-sharp','f-sharp-minor']}
@@ -87,10 +87,10 @@ try{
    assert.deepEqual(await active.locator('.chord-grid [data-chord-card]').evaluateAll(cards=>cards.filter(card=>card.querySelector(".chord-card-heading span").textContent==="RECOMMENDED SHAPE").map(card=>card.dataset.chordCard)),plan.shapes);
    const chordCard=active.locator('.objective-chords-card');
    const widthPx=await chordCard.evaluate(el=>el.getBoundingClientRect().width);
-   if(width>=1100)assert.ok(widthPx<=(width===1475?740:800)&&widthPx>=700);
+   if(width>=1100)assert.ok(widthPx<=(width===1439?740:800)&&widthPx>=700);
    if(width===360)assert.ok(widthPx>300&&widthPx<360);
-   if(objective==='one'&&width===1475){
-    for(const w of [1475,1024,860]){
+   if(objective==='one'&&width===1439){
+    for(const w of [1439,1024,860]){
      await page.setViewportSize({width:w,height:w===860?900:775});
      const sizes=await chordCard.evaluate(el=>{
       const rect=el.getBoundingClientRect();
@@ -112,7 +112,7 @@ try{
     }
     await page.setViewportSize({width,height:775});
    }
-   await practice.locator('summary').click();
+   await practice.locator(':scope > summary').click();
    const labels=practice.locator('h3.practice-section-label');
    assert.deepEqual(await labels.allTextContents(),plan.loops.length?['Chord Pairs','Four-Chord Progressions']:['Chord Pairs']);
    const labelStyles=await labels.evaluateAll(elements=>elements.map(el=>[getComputedStyle(el).fontSize,getComputedStyle(el).fontWeight,getComputedStyle(el).color]));
@@ -163,7 +163,7 @@ try{
   await page.locator('.instrument-path-details > summary').click();
   await page.locator('[data-course-tab="uke-general"]').click();
   const panel=page.locator('.objective-panel:visible');
-  await panel.locator('.objective-practice-group-card').filter({hasText:'Practice the Chords Together'}).locator('summary').click();
+  await panel.locator('.objective-practice-group-card').filter({hasText:'Practice the Chords Together'}).locator(':scope > summary').click();
   await panel.locator('.practice-pair-tabs button').filter({hasText:'Am → F'}).click();
   const exercise=panel.locator('[data-audio-progression]:visible');
   assert.deepEqual(await exercise.locator('.preview-chord').allTextContents(),['Am','F']);

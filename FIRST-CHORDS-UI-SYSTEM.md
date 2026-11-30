@@ -34,7 +34,7 @@ Each section card contains:
 
 ## Responsive and theme rules
 
-- Keep the desktop chord card two-up, capped at 800px (740px in shorter windows). Below 961px in portrait or 741px in landscape, switch to the existing single-chord view with chord tabs rather than squeezing two columns. Keep normal scrolling.
+- Keep the desktop chord card two-up, capped at 800px (740px in shorter windows). Below 961px in portrait or 741px in landscape, switch to the existing single-chord view with chord tabs rather than squeezing two columns. Keep normal scrolling. At 1440px and wider, put the chord grid and Practice the Chords Together side by side with matching card heights. The practice section opens when entering the wide layout, without opening an exercise. Keep diagram and row sizes natural. Below that breakpoint, stack the cards and restore the previous practice disclosure state. Keep chord shape notes above the diagram; place the Practice Notes disclosure inside the practice card, before the exercises, at every width.
 
 - Preserve this hierarchy on phone, tablet, and desktop in portrait and landscape orientations.
 - Allow type and spacing to scale, but do not change component order or visual meaning at a breakpoint.

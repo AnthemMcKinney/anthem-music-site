@@ -315,8 +315,9 @@ export function initChords(){
   <section class="objective-panel" data-course="guitar" data-objective="one"><div class="chords-intro single"><div><p class="chords-kicker">Key of G</p><h2>G, Cadd9, D, Em</h2><p class="objective-why">Learn the primary chords in the key of G</p></div></div>${techniqueCallout('guitar-one')}<div class="chord-grid">${cards(['g','cadd9','d','em'])}</div><section class="practice-section"><div class="section-heading"><div><p>EXERCISES 1–4</p><h2>One box = one measure</h2></div><span>Each box holds four beats</span></div><div class="exercise-grid">
  ${objectiveExercise('one',1,['g','cadd9'],'Finger 3 is the anchor. Do not move it. Move fingers 1 and 2 around it.')}
  ${objectiveExercise('one',2,["g","d"],"Keep finger 3 down and build the D triangle around it.",{pattern:"d.d.d.d."})}
- ${objectiveExercise('one',3,["g","cadd9","g","d"],"Put both changes together: G to Cadd9, then G to D. Give each box four beats.",{pattern:"d.d.d.d."})}
- ${objectiveExercise('one',4,["g","cadd9","em","d"],"When the first loop feels steady, try Em in the third box.",{pattern:"d.d.d.d."})}
+ ${objectiveExercise('one',3,['em','d'],'Lift from Em and build the D triangle, placing your ring finger first. Keep counting through the change.')}
+ ${objectiveExercise('one',4,["g","cadd9","g","d"],"Put both changes together: G to Cadd9, then G to D. Give each box four beats.",{pattern:"d.d.d.d."})}
+ ${objectiveExercise('one',5,["g","cadd9","em","d"],"When the first loop feels steady, try Em in the third box.",{pattern:"d.d.d.d."})}
  </div>${firstSongGrid('guitar','one')}</section></section>
  <section class="objective-panel" data-course="guitar" data-objective="two" hidden><div class="chords-intro single"><div><p class="chords-kicker">Key of C Foundations</p><h2>E, Am, C</h2><p class="objective-why">Add a second essential family and open the door to more songs.</p></div></div>${techniqueCallout('guitar-two')}<div class="chord-grid three-up">${cards(['e','am','c'])}</div><section class="practice-section"><div class="section-heading"><div><p>OBJECTIVE 2 EXERCISES</p><h2>See exactly when you strum</h2></div><span>Counts and arrows stay aligned</span></div><div class="exercise-grid">
  ${objectiveExercise('two',1,["e","am"],"Same three-finger shape, one string over. Move the fingers together.",{pattern:"d.d.dudu"})}
@@ -403,7 +404,7 @@ export function initChords(){
   shell.replaceChildren(...cards);shell.classList.add('objective-practice-card-stack');disclosure.replaceWith(shell);
  });
   const guitarPracticeFocus={
-   one:'Start with G to Cadd9 and G to D. Then hear how those changes fit in a four-measure loop. Try Em when the first loop feels steady.',
+   one:'Start with G to Cadd9 and G to D. Then hear how those changes fit in a four-measure loop. Use Em to D to prepare for the second loop.',
    two:'Start with E to Am: it is the same shape one string over. Then practice Am to C and Em to standard C before trying the loop.',
    three:'Practice the new shapes against chords you already know. Try the loop once the smaller F shape feels comfortable.',
    four:'Take one change at a time. These are shapes to reach for when a song needs them; you do not need to learn every key now.'
@@ -461,7 +462,29 @@ export function initChords(){
  });
 
  section.querySelectorAll('.chords-intro h2').forEach(title=>{title.innerHTML=title.textContent.split(', ').map(formatChordLabel).join(', ');});
- const syncResponsive=()=>{};mobile.addEventListener?.('change',syncResponsive);
+ const widePractice=matchMedia('(min-width:1440px)');
+ const responsivePractice=[...section.querySelectorAll('.objective-practice-card-stack')].flatMap(stack=>{
+  const panel=stack.closest('.objective-panel'),practice=stack.querySelector(':scope > .objective-practice-group-card');
+  const notes=panel?.querySelector(':scope > .objective-practice-notes'),body=practice?.querySelector(':scope > .objective-practice-disclosure-body');
+  if(!body||!notes||!panel.querySelector(':scope > .objective-chords-card'))return [];
+  notes.querySelector('.lesson-summary p').textContent='Practice Notes';
+  body.prepend(notes);
+  panel.classList.add('objective-with-practice');
+  return [{practice,narrowOpen:practice.open}];
+ });
+ let practiceIsWide=false;
+ const syncResponsive=()=>{
+  const wide=widePractice.matches;
+  if(wide===practiceIsWide)return;
+  for(const entry of responsivePractice){
+   const {practice}=entry;
+   if(wide){entry.narrowOpen=practice.open;practice.open=true;}
+   else if(!practice.querySelector('.play-exercise.playing'))practice.open=entry.narrowOpen;
+  }
+  practiceIsWide=wide;
+ };
+ widePractice.addEventListener?.('change',syncResponsive);
+ syncResponsive();
  const preview=section.querySelector('.chord-preview'),backdrop=section.querySelector('.chord-preview-backdrop'),content=section.querySelector('[data-preview-content]'),fine=matchMedia('(hover:hover) and (pointer:fine)');let locked=false,timer;
  const imageDialog=section.querySelector('.objective-image-dialog'),imageDialogImage=imageDialog.querySelector('img'),imageDialogCaption=imageDialog.querySelector('p');
  imageDialog.addEventListener('click',event=>{if(event.target===imageDialog||event.target.closest('.objective-image-close'))imageDialog.close();});
