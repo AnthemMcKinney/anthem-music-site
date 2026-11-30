@@ -9,9 +9,9 @@ for(const engine of [webkit,chromium]){
  try{for(const width of [320,390,1280]){
   const p=await browser.newPage({viewport:{width,height:844},hasTouch:true,isMobile:width<741,serviceWorkers:'block'});const errors=[];p.on('pageerror',e=>errors.push(e.message));
   await p.goto(base);await p.locator('.bottom-nav button').filter({hasText:'Chords'}).tap();await p.locator('[data-objective-tab="practice"]').tap();
-  const courses=width===390?['guitar','bar-general','bar-young','uke-general','uke-young']:['guitar'];
+  const courses=width===390?['guitar','bar-general','uke-general']:['guitar'];
   for(const course of courses){
-   if(course!=='guitar'){await p.locator('.instrument-path-details>summary').tap();await p.locator(`[data-course-tab="${course.replace('-young','-general')}"]`).tap();if(course.endsWith('young'))await p.locator('.learning-path-switch:visible').tap();await p.locator('[data-objective-tab="practice"]').tap();}
+   if(course!=='guitar'){await p.locator('.instrument-path-details>summary').tap();await p.locator(`[data-course-tab="${course}"]`).tap();await p.locator('[data-objective-tab="practice"]').tap();}
    const outer=p.locator('.objective-panel:visible .custom-practice-tools'),inner=outer.locator('.custom-progression-builder'),card=inner.locator('[data-audio-progression]');
    const state=()=>p.evaluate(()=>({unlocked:document.body.classList.contains('chords-unlocked'),overflow:getComputedStyle(document.body).overflowY}));
    assert.equal(await outer.getAttribute('open'),null);assert.equal((await state()).unlocked,false,'closed nested editor must not unlock the page');

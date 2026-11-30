@@ -73,8 +73,8 @@ try{
    const families=await page.locator('.objective-panel:visible .chord-card:visible .chord-variant-nav button').evaluateAll(es=>es.map(e=>e.getAttribute('aria-label')));
    for(const family of families)for(let i=0;i<4;i++){await page.locator('.objective-panel:visible .chord-variant-nav button:visible').filter({has:page.locator('svg')}).evaluateAll((es,label)=>es.find(e=>e.getAttribute('aria-label')===label)?.click(),family);await inspect(page,`${width}/${objective}/variation-${i}`);}
   }
-  for(const course of ['bar-general','bar-young','uke-general','uke-young']){
-   await page.getByLabel('Select instrument',{exact:true}).click();await page.locator(`[data-course-tab="${course.replace("-young","-general")}"]`).click();if(course.endsWith("-young"))await page.locator(".objective-panel:visible [data-path-switch=young]").click();
+  for(const course of ['bar-general','uke-general']){
+   await page.getByLabel('Select instrument',{exact:true}).click();await page.locator(`[data-course-tab="${course}"]`).click();
    for(const objective of [1,2,3]){await page.getByRole('button',{name:`Objective ${objective}`,exact:true}).click();await inspect(page,`${width}/${course}/${objective}`);}
   }
   await page.getByLabel('Select instrument',{exact:true}).click();await page.locator('[data-course-tab="guitar"]').click();

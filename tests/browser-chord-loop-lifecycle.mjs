@@ -18,8 +18,8 @@ try{
  const idle=()=>page.waitForFunction(()=>window.audit.player?.voices.length===0&&!document.querySelector('#chords .playing'));
  await playChord();await page.waitForFunction(()=>window.audit.player?.voices.length>0);await page.waitForFunction(()=>!document.querySelector('.play-chord.playing'));await idle();
  console.log('Real single chord sources and control finish automatically');
- for(const course of ['guitar','bar-general','bar-young','uke-general','uke-young']){
-  await page.evaluate(course=>{document.querySelector(`[data-course-tab="${course.startsWith('bar')?'bar-general':course.startsWith('uke')?'uke-general':'guitar'}"]`).click();if(course.endsWith('young'))document.querySelector('.objective-panel:not([hidden]) [data-path-switch="young"]').click();document.querySelector('[data-objective-tab="strumming"]').click();const card=document.querySelector('.objective-panel:not([hidden]) [data-audio-progression]');card.dataset.audioBpm='200';card.querySelector('.exercise-tempo-value').value='200';for(let p=card;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;window.audit.strokes=[];card.querySelector('.play-exercise').click();},course);
+ for(const course of ['guitar','bar-general','uke-general']){
+  await page.evaluate(course=>{document.querySelector(`[data-course-tab="${course.startsWith('bar')?'bar-general':course.startsWith('uke')?'uke-general':'guitar'}"]`).click();document.querySelector('[data-objective-tab="strumming"]').click();const card=document.querySelector('.objective-panel:not([hidden]) [data-audio-progression]');card.dataset.audioBpm='200';card.querySelector('.exercise-tempo-value').value='200';for(let p=card;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;window.audit.strokes=[];card.querySelector('.play-exercise').click();},course);
   await page.waitForFunction(()=>window.audit.strokes.length>0);
   await page.waitForTimeout(5600);
   const state=await page.evaluate(()=>({strokes:window.audit.strokes,playing:!!document.querySelector('.play-exercise.playing'),timer:!!window.audit.player.loopTimer,voices:window.audit.player.voices.length}));

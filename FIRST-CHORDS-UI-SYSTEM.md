@@ -34,6 +34,8 @@ Each section card contains:
 
 ## Responsive and theme rules
 
+- Keep the desktop chord card two-up, capped at 800px (740px in shorter windows). Below 961px in portrait or 741px in landscape, switch to the existing single-chord view with chord tabs rather than squeezing two columns. Keep normal scrolling.
+
 - Preserve this hierarchy on phone, tablet, and desktop in portrait and landscape orientations.
 - Allow type and spacing to scale, but do not change component order or visual meaning at a breakpoint.
 - Use theme variables for surface, border, accent, ink, and muted colors. Do not hard-code a theme-specific replacement for these components.
@@ -42,16 +44,16 @@ Each section card contains:
 ## Content decisions
 
 - Core 4/4 strumming, 3/4 strumming, and sixteenth-note strumming are separate section cards because they teach different counting systems. Numbering restarts in each card.
-- Practice uses separate section cards for Common Progression Patterns, Custom Patterns, and Requested Patterns.
-- Objective practice uses separate section cards for Chord Pairs and 4-Chord Progressions. Do not place these distinct activities beneath divider headings inside one card.
+- Practice lists First Songs by objective, two common progression patterns, the Custom Chord Progressions builder, and a separate student-request section. First Songs use original practice accompaniments for public-domain tunes and only chords introduced through that objective, including alternate keys.
+- Every objective uses one Practice the Chords Together card. Use matching small, muted Chord Pairs and Four-Chord Progressions subheads beneath the main card title. Teach the pairs first, then add the progression section with a muted divider instead of another orange card rule only when a loop applies those changes. Objective 4 has no required loop. Standard and baritone ukulele use one path each.
 - Supporting note disclosures use one orange uppercase label only, such as Objective Notes, Practice Notes, Strumming Notes, or How These Patterns Work. Do not add a second title to the collapsed row.
 - Objective chord cards retain the same page-level title and notes hierarchy, while their chord diagrams remain the primary card content.
 - When a chord has other shapes or variations, place one forward arrow directly beside the chord name. The arrow cycles through the available options; the first chord shown remains the primary chord to learn.
 - Continuous down-up strumming is a chord-pair training option. Exclude it from four-chord progressions, first songs, fully customizable progressions, and requested songs.
 - Objective 1 Practice Notes contain the compact beat-grid legend: down arrow, up arrow, movement dot, numbered beats, and the `&` subdivision.
 - Fully Customizable progressions let each chord last 1–6 beats while the selected strumming pattern continues across chord changes.
-- Guitar Objective 3 orders A, Dm, F-Alternative, and B7 by frequency, musical importance, and playability. It introduces the manageable F alternative before the full barre lesson.
-- Guitar Objective 4 mirrors the existing objective hierarchy and focuses only on the two movable shape families at fret 2: B/Bm from A/Am and F♯/F♯m from E/Em. Higher positions and additional chord names are reserved for a future chord library.
+- Guitar Objective 3 teaches A, Dm, and F-Alternative. It introduces the manageable F alternative before the full barre lesson.
+- Guitar Objective 4 mirrors the existing objective hierarchy and teaches the two movable shape families at fret 2: B/Bm from A/Am and F♯/F♯m from E/Em. It also introduces open B7 next to B. Higher positions and additional chord names are reserved for a future chord library.
 - Chord diagrams stay anchored to the real white nut and use a faint fret-3 position marker. Strings receive a tight black depth shadow that runs continuously across the white nut and fretboard, from the same start to the same end as each string. Do not mask or trim the shadow at the nut.
 - Chord-card titles contain only the chord name. Full names, shape families, and starting-fret guidance use the smaller subheader row directly below the title.
 - Requested songs use a numbered song row followed by indented, numbered part rows. Every part retains its badge, disclosure control, and active-panel treatment, including long chorus progressions.
