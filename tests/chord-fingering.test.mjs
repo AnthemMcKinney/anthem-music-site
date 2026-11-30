@@ -31,3 +31,21 @@ test('G7 correction leaves the primary G and other instrument fingerings intact'
  assert.deepEqual(byId['uke-g7'].frets,[0,2,1,2]);
  assert.deepEqual(byId['uke-g7'].fingers,[0,2,1,3]);
 });
+
+test('Objective 4 variants stay in their parent families and sound the intended pitches',()=>{
+ const expected={
+  b:{'b5-two':[47,54],'b5-three':[47,54,59],'b-small':[47,54,59,63],b7:[47,51,57,59,66],'b7-short':[47,51,57,59]},
+  bm:{bm7:[47,54,57,62,66]},
+  'f-sharp':{'fs5-two':[42,49],'fs5-three':[42,49,54],'f-sharp-7':[42,49,52,58,61,66]},
+  'f-sharp-minor':{'f-sharp-minor-7':[42,49,52,57,61,66]}
+ };
+ const player=new ChordPlayer();
+ for(const [parent,children] of Object.entries(expected)){
+  assert.deepEqual(byId[parent].variants,Object.keys(children));
+  for(const [id,midi] of Object.entries(children)){
+   const chord=byId[id];
+   assert.equal(chord.variantOf,parent);
+   assert.deepEqual(player.pitches(chord).map(hz=>Math.round(69+12*Math.log2(hz/440))),midi,id);
+  }
+ }
+});

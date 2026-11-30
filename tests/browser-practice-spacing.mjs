@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 const engines=await import(process.env.PLAYWRIGHT_MODULE||'playwright'),dir=process.env.ARTIFACT_DIR||'/tmp/spacing';await mkdir(dir,{recursive:true});const report=[];
-for(const name of ['chromium','webkit']){
+for(const name of (process.env.BROWSER_ENGINES||'chromium,webkit').split(',')){
  const browser=await engines[name].launch({headless:true,...(name==='chromium'&&process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
  try{const page=await browser.newPage({serviceWorkers:'block'}),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto((process.env.BASE_URL||'http://127.0.0.1:4359')+'/tuner/');await page.waitForFunction(()=>!document.querySelector('#app-load-status'));
- const inventory=await page.evaluate(()=>[...document.querySelectorAll('.objective-panel[data-objective=practice]')].map(p=>({course:p.dataset.course,groups:[...p.querySelectorAll('details.library-section')].map(d=>({title:d.querySelector('summary strong')?.textContent||d.querySelector('summary')?.textContent,open:d.open})),songs:[...p.querySelectorAll('.first-song-tab strong')].map(e=>e.textContent),open:p.querySelectorAll('details[open]').length,keys:[...p.querySelectorAll('.first-song-key-select option')].map(e=>e.textContent)})));
+ const inventory=await page.evaluate(()=>[...document.querySelectorAll('.objective-panel[data-objective=practice]')].map(p=>({course:p.dataset.course,groups:[...p.querySelectorAll('details.library-section')].map(d=>({title:d.querySelector('summary strong')?.textContent||d.querySelector('summary')?.textContent,open:d.open})),songs:[...p.querySelectorAll('.first-song-tab strong')].map(e=>e.textContent),open:p.querySelectorAll('details.library-section[open]').length,keys:[...p.querySelectorAll('.first-song-key-select option')].map(e=>e.textContent)})));
  assert.equal(inventory.length,3);
- for(const p of inventory){assert.equal(p.open,0);const titles=p.groups.map(g=>g.title),first=titles.findIndex(t=>t.startsWith('First Songs')),common=titles.findIndex(t=>t.includes('Common')),custom=titles.findIndex(t=>t.includes('Custom')),requested=titles.findIndex(t=>t.includes('Requested'));assert.ok(first>=0&&first<common&&common<custom&&custom<requested,JSON.stringify(p));assert.equal(p.songs.length,p.course==='guitar'?4:3);}
+ for(const p of inventory){assert.equal(p.open,0);const titles=p.groups.map(g=>g.title),first=titles.findIndex(t=>t.startsWith('First Songs')),common=titles.findIndex(t=>t.includes('Common')),custom=titles.findIndex(t=>t.includes('Custom')),requested=titles.findIndex(t=>t.includes('Requested'));assert.ok(first>=0&&common===-1&&first<custom&&custom<requested&&titles.filter(t=>t==='First Songs').length===1,JSON.stringify(p));assert.equal(p.songs.length,p.course==='guitar'?5:3);}
  assert.equal(await page.locator('.strumming-panel details[open]').count(),0);
  assert.equal(await page.locator('.objective-panel:not([data-objective=practice]) .first-song-tab').count(),0);
  for(const [width,height]of [[390,844],[740,700],[741,1024],[825,1280],[1099,700],[1100,700],[1200,800],[1600,900]]){
@@ -22,8 +22,8 @@ for(const name of ['chromium','webkit']){
  }
  // Existing disclosure and song controls still open, retain their key choices, and close.
  await page.locator('.nav-item').filter({hasText:'Chords'}).click();
- for(const course of ['guitar','bar-general','uke-general']){await page.evaluate(c=>{document.querySelector(`[data-course-tab="${c}"]`).click();document.querySelector('[data-objective-tab=practice]').click();},course);const group=page.locator(`.objective-panel[data-course="${course}"][data-objective=practice] [data-song-objective]`).first();await group.locator(':scope>summary').click();await group.locator('.first-song-tab').first().click();assert.ok(await group.locator('.first-song-panel').first().isVisible());await group.locator(':scope>summary').click();assert.equal(await group.evaluate(e=>e.open),false);}
+ for(const course of ['guitar','bar-general','uke-general']){await page.evaluate(c=>{document.querySelector(`[data-course-tab="${c}"]`).click();document.querySelector('[data-objective-tab=practice]').click();},course);const group=page.locator(`.objective-panel[data-course="${course}"][data-objective=practice] .first-songs-library`).first();await group.locator(':scope>summary').click();await group.locator('.first-song-tab').first().click();assert.ok(await group.locator('.first-song-panel').first().isVisible());await group.locator(':scope>summary').click();assert.equal(await group.evaluate(e=>e.open),false);}
  assert.deepEqual(errors,[]);report.push({name,inventory});
  }finally{await browser.close();}
 }
-await writeFile(`${dir}/report.json`,JSON.stringify(report,null,2));console.log('Practice inventory, closed defaults, gutters, icon states, responsive layouts and controls passed in Chrome and WebKit.');
+await writeFile(`${dir}/report.json`,JSON.stringify(report,null,2));console.log('Practice inventory, closed defaults, gutters, icon states, responsive layouts and controls passed in the selected browser engines.');

@@ -1565,3 +1565,4 @@ body[data-view=chords] #chords-view .play-chord{border:1px solid var(--theme-bor
 body[data-view=chords] #chords-view .play-chord::before{content:none}
 body[data-view=chords] #chords-view .play-chord svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 body[data-view=chords] #chords-view .play-chord.playing{border-color:var(--theme-accent)!important;background:var(--theme-accent)!important;color:var(--theme-on-accent)!important;transform:scale(.96)}
+body[data-view=chords] .first-song-transfer-note{margin:10px 2px 2px;color:var(--theme-muted);font:500 13px/1.45 var(--app-font)}

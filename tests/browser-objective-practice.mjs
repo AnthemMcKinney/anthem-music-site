@@ -46,13 +46,13 @@ try{
     }
     const practice=panels.find(p=>p.dataset.objective==='practice');
     const songs=[...practice.querySelectorAll('[data-song-objective] [data-audio-progression]')].map(card=>({title:card.dataset.exerciseTitle,level:levels[card.closest('[data-song-objective]').dataset.songObjective],versions:[parse(card),...JSON.parse(card.dataset.keyOptions||'[]').map(option=>option.progression)]}));
-    courses[name]={introduced,objectives,songs,common:[...practice.querySelectorAll('.practice-pattern-group [data-audio-progression]')].map(parse),custom:practice.querySelectorAll('.custom-practice-tools').length};
+    courses[name]={introduced,objectives,songs,common:[...practice.querySelectorAll('.practice-pattern-group [data-audio-progression]')].map(parse),custom:practice.querySelectorAll('.custom-practice-tools').length,firstSongsCount:practice.querySelectorAll('.first-songs-library').length,headingLabels:[...practice.querySelectorAll('.first-songs-library h3.practice-section-label')].map(h=>h.textContent)};
    }
    return {courses,youth:document.querySelectorAll('[data-course$="-young"], [data-path-switch]').length};
   });
   assert.equal(audit.youth,0);
   assert.deepEqual(Object.keys(audit.courses),['guitar','bar-general','uke-general']);
-  const firstSongTitles=new Set(['Mary Had a Little Lamb','Jingle Bells','Twinkle, Twinkle, Little Star','London Bridge Is Falling Down']);
+  const firstSongTitles=new Set(['Mary Had a Little Lamb','Jingle Bells','Twinkle, Twinkle, Little Star','London Bridge Is Falling Down','Drunken Sailor (Traditional Sea Shanty)']);
   for(const [course,details] of Object.entries(audit.courses)){
    assert.equal(details.objectives.length,course==='guitar'?4:3);
    for(const obj of details.objectives){
@@ -67,15 +67,16 @@ try{
     assert.ok(firstSongTitles.has(song.title),song.title);
     for(const id of song.versions.flat(Infinity))assert.ok(details.introduced[id]<=song.level,course+' '+song.title+' uses '+id+' too early');
    }
-   assert.equal(details.common.length,2);
-   assert.ok(details.common.every(row=>row.length===4));
+   assert.equal(details.common.length,0);
+   assert.equal(details.firstSongsCount,1);
+   assert.deepEqual(details.headingLabels,['Objective 1 Songs','Objective 2 Songs']);
    assert.equal(details.custom,1);
   }
   const guitarPlans={
    one:{pairs:[['g','cadd9'],['g','d'],['em','d']],loops:[['g','cadd9','g','d'],['g','cadd9','em','d']],shapes:['g','cadd9','d','em']},
    two:{pairs:[['e','am'],['am','c'],['em','c']],loops:[['g','em','c','g']],shapes:['e','am','c']},
    three:{pairs:[['a','d'],['dm','am'],['c','f']],loops:[['c','f','e','am']],shapes:['a','dm','f']},
-   four:{pairs:[['b','e'],['b7','em'],['bm','a'],['f-sharp','b'],['f-sharp-minor','d']],loops:[],shapes:['b','b7','bm','f-sharp','f-sharp-minor']}
+   four:{pairs:[['b7','e'],['bm','f-sharp-7'],['f-sharp-minor','d']],loops:[],shapes:['b','bm','f-sharp','f-sharp-minor']}
   };
   for(const [objective,plan] of Object.entries(guitarPlans)){
    await page.locator('[data-objective-tab="'+objective+'"]').click();
@@ -150,7 +151,23 @@ try{
   }
   await page.locator('[data-objective-tab="practice"]').click();
   const library=page.locator('.objective-panel:visible');
-  assert.equal(await library.locator('.first-song-tab').count(),4);
+  const firstSongs=library.locator('.first-songs-library');
+  assert.equal(await firstSongs.locator('.first-song-tab').count(),5);
+  assert.equal(await firstSongs.locator(':scope > summary strong').textContent(),'First Songs');
+  await firstSongs.locator(':scope > summary').click();
+  const london=firstSongs.locator('.first-song-tab').filter({hasText:'London Bridge Is Falling Down'});
+  await london.click();
+  const song=firstSongs.locator('.first-song-panel:visible');
+  assert.deepEqual(await song.locator('.preview-chord').allTextContents(),['C','C','G7','C','C','C','G7','C']);
+  await song.locator('[data-preview-chord="g7"]').first().click();
+  assert.ok(await page.getByRole('img',{name:/G7 chord diagram/}).isVisible());
+  await page.keyboard.press('Escape');
+  assert.ok((await firstSongs.locator('.first-song-transfer-note').textContent()).includes('Itsy Bitsy Spider'));
+  await firstSongs.locator('.first-song-tab').filter({hasText:'Drunken Sailor'}).click();
+  assert.deepEqual(await song.locator('.preview-chord').allTextContents(),['Am','Am','G','G','Am','Am','G','Am']);
+  await firstSongs.locator('[data-song-objective="one"] .first-song-tab').first().click();
+  assert.equal(await firstSongs.locator('.first-song-panel:visible').count(),1);
+  await firstSongs.locator(':scope > summary').click();
   const custom=library.locator('.custom-practice-tools');
   await custom.locator(':scope > summary').click();
   assert.ok(await custom.locator('.custom-dynamic-chord-controls').isVisible());
