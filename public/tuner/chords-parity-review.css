@@ -62,3 +62,11 @@ body[data-view=chords][data-view=chords] .chord-variant-nav .chord-variant-desti
 body[data-view=chords][data-view=chords] .chord-variant-nav .chord-variant-destination span{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;color:inherit!important}
 
 body[data-view=chords][data-view=chords] .chord-variant-nav .chord-variant-destination{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;color:var(--theme-ink)!important;min-width:0!important;min-height:0!important;line-height:1!important}
+
+/* Keep the chord name and alternate on the same control-row centerline. */
+body[data-view=chords][data-view=chords] .objective-chords-card .chord-card .chord-card-heading > div{grid-template-rows:minmax(44px,auto) auto!important;align-items:center!important}
+body[data-view=chords][data-view=chords] .objective-chords-card .chord-card .chord-card-heading :is(h2,.chord-variant-nav){grid-row:1!important;align-self:center!important}
+body[data-view=chords][data-view=chords] .objective-chords-card .chord-card .chord-card-heading .chord-title-subheader[data-power-chord]{grid-column:1/-1!important}
+
+body[data-view=chords][data-view=chords] .objective-chords-card .chord-card .chord-card-heading > div:has(.chord-variant-nav){grid-template-columns:minmax(min-content,max-content) max-content!important;column-gap:clamp(8px,3vw,16px)!important}
+body[data-view=chords][data-view=chords] .objective-chords-card .chord-card .chord-card-heading h2{white-space:nowrap!important;overflow-wrap:normal!important}

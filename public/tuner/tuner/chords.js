@@ -117,14 +117,16 @@ function variationLinks(c){return c.variants?.length?`<div class="variation-link
 const playIcon=()=>'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="play-fill" d="m10 8 6 4-6 4V8Z"/></svg>';
 const stopIcon=()=>'<svg class="lesson-stop-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor" stroke="none"/></svg>';
 const speakerIcon=()=>'<svg viewBox="0 0 75 75" aria-hidden="true"><path d="M39.389 13.769 22.235 28.606H6v19.093h15.989L39.389 62.75V13.769Z"/><path d="M48 27.6a19.5 19.5 0 0 1 0 21.4M55.1 20.5a30 30 0 0 1 0 35.6M61.6 14a38.8 38.8 0 0 1 0 48.6"/></svg>';
-function chordTitleParts(c){const title=c.measureName||c.name.split(' · ')[0],derived=c.name!==title?c.name.replace(title,'').replace(/^[\s·–—-]+/,'').trim():'';return {title,subtitle:c.subtitle||derived};}
+function chordTitleParts(c){const title=c.measureName||c.name.split(' · ')[0],derived=c.name!==title?c.name.replace(title,'').replace(/^[\s·–—-]+/,'').trim():'';const power=title.match(/^([A-G])([#b\u266f\u266d]?)5$/);
+ if(power){const root=power[1]+(/[#\u266f]/.test(power[2])?' sharp':power[2]?' flat':'');const strings=c.frets?.filter(fret=>fret!=='x').length;return {title,subtitle:root+' power chord'+(strings?' \u00b7 '+strings+' strings':''),powerChord:true};}
+ return {title,subtitle:c.subtitle||derived};}
 function formatChordLabel(label){
  const match=label.match(/^([A-G](?:♯|♭|#|b)?)(m|5|7|maj7|m7|add9|sus2|sus4|dim|aug|9)?$/);
  if(!match)return label;
  const [,root,quality='']=match;
  return `<span class="chord-name">${root}${quality==='m'?'m':quality?`<sup>${quality}</sup>`:''}</span>`;
 }
-function chordCard(c){const kind=c.variantOf?(c.relation==='chord-variation'?'CHORD VARIATION':'ALTERNATE SHAPE'):'RECOMMENDED SHAPE',title=chordTitleParts(c);return `<article class="chord-card" data-chord-card="${c.id}"><div class="chord-card-heading"><div><span>${kind}</span><h2>${formatChordLabel(title.title)}</h2>${title.subtitle?`<p class="chord-title-subheader">${title.subtitle}</p>`:''}</div><button type="button" class="play-chord" data-play-chord="${c.id}" aria-label="Play ${c.name} chord" title="Play ${c.name} chord" aria-pressed="false">${speakerIcon()}</button></div>${diagram(c)}${variationLinks(c)}</article>`;}
+function chordCard(c){const kind=c.variantOf?(c.relation==='chord-variation'?'CHORD VARIATION':'ALTERNATE SHAPE'):'RECOMMENDED SHAPE',title=chordTitleParts(c);return `<article class="chord-card" data-chord-card="${c.id}"><div class="chord-card-heading"><div><span>${kind}</span><h2>${formatChordLabel(title.title)}</h2>${title.subtitle?`<p class="chord-title-subheader"${title.powerChord?' data-power-chord':'' }>${title.subtitle}</p>`:''}</div><button type="button" class="play-chord" data-play-chord="${c.id}" aria-label="Play ${c.name} chord" title="Play ${c.name} chord" aria-pressed="false">${speakerIcon()}</button></div>${diagram(c)}${variationLinks(c)}</article>`;}
 const cards=ids=>ids.map(id=>chordCard(byId[id])).join('');
 const chordButton=id=>`<button class="preview-chord" data-preview-chord="${id}" aria-label="Show ${byId[id].name} chord">${formatChordLabel(byId[id].measureName||byId[id].name)}</button>`;
 function measure(id,pattern='d.d.d.d.',subdivision='eighth',meter=4){
