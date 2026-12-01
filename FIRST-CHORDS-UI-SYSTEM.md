@@ -48,7 +48,7 @@ Each section card contains:
 - Every objective uses one Practice the Chords Together card. Use matching small, muted Chord Pairs and Four-Chord Progressions subheads beneath the main card title. Teach the pairs first, then add the progression section with a muted divider instead of another orange card rule only when a loop applies those changes. Objective 4 has no required loop. Standard and baritone ukulele use one path each.
 - Supporting note disclosures use one orange uppercase label only, such as Objective Notes, Practice Notes, Strumming Notes, or How These Patterns Work. Do not add a second title to the collapsed row.
 - Objective chord cards retain the same page-level title and notes hierarchy, while their chord diagrams remain the primary card content.
-- When a chord has other shapes or variations, place one forward arrow directly beside the chord name. The arrow cycles through the available options; the first chord shown remains the primary chord to learn.
+- When a chord has other shapes or variations, place one forward arrow in a fixed-width slot on the chord-title row, immediately before Play. The arrow cycles through the available options without moving; the first chord shown remains the primary chord to learn.
 - Continuous down-up strumming is a chord-pair training option. Exclude it from four-chord progressions, first songs, fully customizable progressions, and requested songs.
 - Objective 1 Practice Notes contain the compact beat-grid legend: down arrow, up arrow, movement dot, numbered beats, and the `&` subdivision.
 - Fully Customizable progressions let each chord last 1–6 beats while the selected strumming pattern continues across chord changes.
