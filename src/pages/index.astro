@@ -85,7 +85,7 @@ const announcement = {
     <div class="container holiday-music-inner">
       <p class="holiday-music-copy">
         <strong><span aria-hidden="true">✦</span> Live Music for the Holidays</strong>
-        <span>Holiday events, parties, and solo accompaniment. Piano, guitar, saxophone, and violin.</span>
+        <span>Holiday parties, events, and solo accompaniment. Book a soloist, duo, or larger group: piano, guitar, saxophone, violin, and flute.</span>
       </p>
       <p class="holiday-music-links">
         <a href="mailto:info@anthemmusic.net">info@anthemmusic.net</a>
@@ -323,14 +323,21 @@ const announcement = {
 
 <style>
   /* BEGIN seasonal holiday music banner */
-  .holiday-music-banner { background: #eaf3ea; color: #163e32; border-block: 1px solid #c9d9c9; }
+  .holiday-music-banner {
+    color: #fff;
+    border-block: 5px solid transparent;
+    background: linear-gradient(105deg, #103b2c, #164b37 55%, #103b2c) padding-box,
+      repeating-linear-gradient(125deg, #fff5e5 0 9px, #ae2839 9px 18px) border-box;
+  }
   .holiday-music-inner { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .3rem 1.1rem; padding-block: .55rem; text-align: center; font-size: .875rem; line-height: 1.4; }
   .holiday-music-copy, .holiday-music-links { margin: 0; }
   .holiday-music-copy { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: .15rem .5rem; }
   .holiday-music-copy strong { font-size: .9375rem; }
-  .holiday-music-copy strong span { color: #94631d; }
+  .holiday-music-copy strong span { color: #ffdc91; margin-inline-end: .15rem; }
   .holiday-music-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem .8rem; }
-  .holiday-music-links a { color: #174d3a; font-weight: 700; text-decoration: underline; text-underline-offset: .15em; }
+  .holiday-music-links a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: .15em; }
+  .holiday-music-links a:hover { text-decoration-thickness: 2px; }
+  .holiday-music-links a:focus-visible { outline: 2px solid #ffdc91; outline-offset: 3px; }
   /* END seasonal holiday music banner */
   .recital-banner { background: var(--navy); color: var(--cream); }
   .recital-banner p { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 .75rem; margin: 0 auto; padding-block: .55rem; text-align: center; font-size: .9375rem; line-height: 1.5; }
