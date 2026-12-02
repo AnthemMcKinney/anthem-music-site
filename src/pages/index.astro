@@ -80,6 +80,37 @@ const announcement = {
       document.addEventListener("visibilitychange", refreshBanner);
     })();
   </script>
+  <!-- BEGIN seasonal holiday music banner -->
+  <aside class="holiday-music-banner" id="holiday-music-banner" aria-label="Holiday live music bookings" hidden>
+    <div class="container holiday-music-inner">
+      <p class="holiday-music-copy">
+        <strong><span aria-hidden="true">✦</span> Live Music for the Holidays</strong>
+        <span>Holiday events, parties, and solo accompaniment. Piano, guitar, saxophone, and violin.</span>
+      </p>
+      <p class="holiday-music-links">
+        <a href="mailto:info@anthemmusic.net">info@anthemmusic.net</a>
+        <a href="tel:+14695009863">Call Dan: 469-500-9863</a>
+      </p>
+    </div>
+  </aside>
+  <script is:inline>
+    (() => {
+      const banner = document.getElementById("holiday-music-banner");
+      if (!banner) return;
+      const expiresAt = Date.parse("2027-01-02T00:00:00-06:00");
+      let timer;
+      function refreshBanner() {
+        clearTimeout(timer);
+        const remaining = expiresAt - Date.now();
+        banner.hidden = remaining <= 0;
+        if (remaining > 0) timer = setTimeout(refreshBanner, Math.min(remaining, 2147483647));
+      }
+      refreshBanner();
+      window.addEventListener("pageshow", refreshBanner);
+      document.addEventListener("visibilitychange", refreshBanner);
+    })();
+  </script>
+  <!-- END seasonal holiday music banner -->
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
@@ -291,6 +322,16 @@ const announcement = {
 </Base>
 
 <style>
+  /* BEGIN seasonal holiday music banner */
+  .holiday-music-banner { background: #eaf3ea; color: #163e32; border-block: 1px solid #c9d9c9; }
+  .holiday-music-inner { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .3rem 1.1rem; padding-block: .55rem; text-align: center; font-size: .875rem; line-height: 1.4; }
+  .holiday-music-copy, .holiday-music-links { margin: 0; }
+  .holiday-music-copy { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: .15rem .5rem; }
+  .holiday-music-copy strong { font-size: .9375rem; }
+  .holiday-music-copy strong span { color: #94631d; }
+  .holiday-music-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem .8rem; }
+  .holiday-music-links a { color: #174d3a; font-weight: 700; text-decoration: underline; text-underline-offset: .15em; }
+  /* END seasonal holiday music banner */
   .recital-banner { background: var(--navy); color: var(--cream); }
   .recital-banner p { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 .75rem; margin: 0 auto; padding-block: .55rem; text-align: center; font-size: .9375rem; line-height: 1.5; }
   .recital-banner time { white-space: nowrap; }
