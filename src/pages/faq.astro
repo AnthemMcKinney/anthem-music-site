@@ -5,6 +5,15 @@ import Base from '../layouts/Base.astro';
 // so you only update in one place.
 const faqs = [
   {
+    id: "miss-a-lesson",
+    q: "What if I miss a lesson?",
+    a: "Life happens! If you need to miss a lesson, please cancel in the Student Portal at least 24 hours ahead to earn a makeup credit. You can hold up to two unused credits at a time, and each expires 30 days after it’s issued. Makeup lessons depend on instructor availability. Cancellations with less than 24 hours’ notice don’t earn a credit."
+  },
+  {
+    q: "How does monthly tuition work?",
+    a: "For ongoing private lessons, monthly tuition holds your weekly spot. It stays the same in four- and five-lesson months and during scheduled studio closures for longer school breaks like Christmas and spring break."
+  },
+  {
     q: "What ages do you teach?",
     a: "We teach students of nearly every age. Our youngest programs start as early as ages 2–4 (PreK Music) and 4–6 (Kinder Music), which focus on rhythm, movement, and basic musical concepts before a specific instrument. Instrument lessons - guitar, piano, violin, drums, brass, and more - typically begin around ages 6–7 and run through adults. There's no upper limit; we teach plenty of adult beginners."
   },
@@ -50,14 +59,14 @@ const faqs = [
   },
   {
     q: "How do I get started?",
-    a: "The easiest way is to book a consultation through our Schedule page, or call us at 469-500-9863. We'll match your student with the right instructor and get a plan started."
+    a: "Start by booking a consultation through our Schedule page, or call us at 469-500-9863. A consultation is a chance to meet an instructor and find the right fit. It does not enroll you in ongoing lessons."
   }
 ];
 ---
 <Base
   path="/faq"
   title="FAQ | Anthem Music Lessons in McKinney, TX"
-  description="Common questions about music lessons at Anthem Music in downtown McKinney - ages, practice, instruments, adaptive lessons, band and orchestra referrals, recitals, and how to get started."
+  description="Common questions about music lessons at Anthem Music in downtown McKinney - ages, practice, instruments, adaptive lessons, recitals, cancellations, makeup credits, and how to get started."
 >
   <script
     type="application/ld+json"
@@ -86,7 +95,7 @@ const faqs = [
         {faqs.map((f) => (
           <details class="faq-item">
             <summary>{f.q}</summary>
-            <div class="faq-answer"><p>{f.a}</p></div>
+            <div class="faq-answer" id={f.id}><p>{f.a}{f.id === "miss-a-lesson" && <> <a href="/student-login/">Go to the Student Portal.</a></>}</p></div>
           </details>
         ))}
       </div>
