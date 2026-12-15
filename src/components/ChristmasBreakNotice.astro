@@ -1,0 +1,48 @@
+<aside id="christmas-break-notice" aria-label="Christmas break" hidden>
+  <p class="container">
+    <strong>Christmas break:</strong> The studio is closed Dec. 21 through Jan. 3 and reopens Monday, Jan. 4.
+    <a href="/contact">Contact us with questions.</a>
+  </p>
+</aside>
+
+<script is:inline>
+  (() => {
+    const notice = document.getElementById("christmas-break-notice");
+    if (!notice) return;
+    // Midnight at the start of Jan. 4, McKinney local time (CST).
+    const expiresAt = Date.parse("2027-01-04T00:00:00-06:00");
+    let timer;
+    function refreshNotice() {
+      clearTimeout(timer);
+      const remaining = expiresAt - Date.now();
+      notice.hidden = remaining <= 0;
+      if (remaining > 0) timer = setTimeout(refreshNotice, Math.min(remaining, 2147483647));
+    }
+    refreshNotice();
+    window.addEventListener("pageshow", refreshNotice);
+    document.addEventListener("visibilitychange", refreshNotice);
+  })();
+</script>
+
+<style>
+  aside {
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+    color: var(--navy);
+    text-align: center;
+    font-size: .9375rem;
+    line-height: 1.5;
+  }
+
+  p { padding-block: .65rem; }
+
+  a {
+    color: var(--navy);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: .15em;
+  }
+
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+</style>

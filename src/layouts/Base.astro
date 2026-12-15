@@ -1,6 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ChristmasBreakNotice from '../components/ChristmasBreakNotice.astro';
 import '../styles/global.css';
 
 const {
@@ -120,6 +121,7 @@ const ogImageUrl = site + ogImage + "?v=3";
 </head>
 <body>
   <Header />
+  {["/", "/schedule", "/book-a-class", "/get-started"].includes(path.replace(/\/$/, "") || "/") && <ChristmasBreakNotice />}
   <main>
     <slot />
   </main>
