@@ -44,7 +44,7 @@ test('Chord quality formatting is shared while minor remains baseline',()=>{
 });
 
  test('Objective 1 sevenths keep spoken labels and the D family returns to D',()=>{
- for(const [id,label] of [['g7','G seventh'],['d7','D seventh'],['bar-g7-option','G seventh'],['bar-d7-option','D seventh'],['uke-c7-option','C seventh']]){
+ for(const [id,label] of [['g7','G seven'],['d7','D seven'],['bar-g7-option','G seven'],['bar-d7-option','D seven'],['uke-c7-option','C seven'],['e7','E seven'],['b7','B seven'],['bm7','B minor seven'],['f-sharp-7','F-sharp seven']]){
   const chord=chords.find(c=>c.id===id);assert.equal(chordTitleParts(chord).subtitle,label);
  }
  const base=chords.find(c=>c.id==='bar-d'),option=chords.find(c=>c.id==='bar-d7-option'),standalone=chords.find(c=>c.id==='bar-d7');
