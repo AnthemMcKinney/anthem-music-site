@@ -41,7 +41,7 @@ const chords=[
  {id:'bar-f',name:'F',strings:['D','G','B','E'],frets:[3,2,1,1],fingers:[3,2,1,1],bar:{fret:1,from:2,to:3},anchors:[],variants:['bar-f-alt','bar-fmaj7'],tip:'Lay finger 1 across B and E, then add fingers 2 and 3.'},
  {id:'bar-f-alt',name:'F-Alternative',measureName:'F',variantOf:'bar-f',strings:['D','G','B','E'],frets:[3,2,1,'x'],fingers:[3,2,1,0],anchors:[],tip:'Play D, G, and B only. Mute the high E string.'},
  {id:'bar-fmaj7',name:'Fmaj7',variantOf:'bar-f',relation:'chord-variation',strings:['D','G','B','E'],frets:[3,2,1,0],fingers:[3,2,1,0],anchors:[],tip:'Fmaj7 is a slightly different chord, but it can often substitute for F when the main shape is too difficult at first. Let the high E string ring open.'},
- {id:'bar-d',name:'D',subtitle:'D Major',strings:['D','G','B','E'],frets:[0,2,3,2],fingers:[0,1,3,2],anchors:[],tip:'Build the familiar D triangle across the top three strings.'},
+ {id:'bar-d',name:'D',subtitle:'D Major',strings:['D','G','B','E'],frets:[0,2,3,2],fingers:[0,1,3,2],anchors:[],variants:['bar-d7-option'],tip:'Build the familiar D triangle across the top three strings.'},
  {id:'bar-dmaj7',name:'Dmaj7',strings:['D','G','B','E'],frets:[0,2,2,2],fingers:[0,1,1,1],bar:{fret:2,from:1,to:3},anchors:[],tip:'Let D ring open and bar G, B, and E at fret 2.'},
  {id:'bar-d6',name:'D6',strings:['D','G','B','E'],frets:[0,2,0,2],fingers:[0,1,0,2],anchors:[],tip:'Keep G and high E at fret 2 while B rings open.'},
  {id:'bar-gm',name:'Gm',strings:['D','G','B','E'],frets:[0,3,3,3],fingers:[0,1,1,1],bar:{fret:3,from:1,to:3},anchors:[],tip:'Let D ring open and bar G, B, and E at fret 3.'},
@@ -54,6 +54,7 @@ const chords=[
  {id:'bar-a7',name:'A7',strings:['D','G','B','E'],frets:[2,0,2,0],fingers:[2,0,3,0],anchors:[],tip:'Two fingers with an open G and E between them.'},
  {id:'bar-b7',name:'B7',strings:['D','G','B','E'],frets:[1,2,0,2],fingers:[1,2,0,3],anchors:[],variants:['bar-b7-short'],tip:'Place finger 1 first, then add fingers 2 and 3.'},
  {id:'bar-b7-short',name:'B7 alternate',shapeLabel:'B7 alternate',nextLabel:'B7 alt',measureName:'B7',variantOf:'bar-b7',strings:['D','G','B','E'],frets:[1,2,0,'x'],fingers:[1,2,0,0],anchors:[],tip:'Use this alternate fingering for the same B7 chord.'},
+ {id:'bar-d7-option',name:'D7',variantOf:'bar-d',relation:'chord-variation',menu:false,strings:['D','G','B','E'],frets:[0,2,1,2],fingers:[0,2,1,3],anchors:[],tip:'Reverse the middle of the D triangle for D7. Let the D string ring open.'},
  {id:'bar-d7',name:'D7',strings:['D','G','B','E'],frets:[0,2,1,2],fingers:[0,2,1,3],anchors:[],tip:'An open D with a compact three-finger triangle.'},
  {id:'bar-g7',name:'G7',strings:['D','G','B','E'],frets:[0,0,0,1],fingers:[0,0,0,1],anchors:[],tip:'One finger on the high E string—an easy move from G.'},
  {id:'bar-fm',name:'Fm',strings:['D','G','B','E'],frets:[3,1,1,1],fingers:[3,1,1,1],bar:{fret:1,from:1,to:3},anchors:[],variants:['bar-fm-short'],tip:'Bar the top three strings at fret 1, then add finger 3 on D.'},
@@ -119,6 +120,7 @@ const stopIcon=()=>'<svg class="lesson-stop-icon" viewBox="0 0 24 24" aria-hidde
 const speakerIcon=()=>'<svg viewBox="0 0 75 75" aria-hidden="true"><path d="M39.389 13.769 22.235 28.606H6v19.093h15.989L39.389 62.75V13.769Z"/><path d="M48 27.6a19.5 19.5 0 0 1 0 21.4M55.1 20.5a30 30 0 0 1 0 35.6M61.6 14a38.8 38.8 0 0 1 0 48.6"/></svg>';
 function chordTitleParts(c){const title=c.measureName||c.name.split(' · ')[0],derived=c.name!==title?c.name.replace(title,'').replace(/^[\s·–—-]+/,'').trim():'';const power=title.match(/^([A-G])([#b\u266f\u266d]?)5$/);
  if(power){const root=power[1]+(/[#\u266f]/.test(power[2])?' sharp':power[2]?' flat':'');const strings=c.frets?.filter(fret=>fret!=='x').length;return {title,subtitle:root+' power chord'+(strings?' \u00b7 '+strings+' strings':''),powerChord:true};}
+ if(!derived){const seventh=title.match(/^([A-G])([#b♯♭]?)7$/);if(seventh){const [,letter,accidental]=seventh;return {title,subtitle:c.shapeLabel||c.subtitle||letter+(accidental==='♯'||accidental==='#'?' sharp':accidental?' flat':'')+' seventh'};}}
  return {title,subtitle:c.shapeLabel||c.subtitle||derived};}
 function formatChordLabel(label){
  const match=label.match(/^([A-G](?:♯|♭|#|b)?)(m|5|7|maj7|m7|add9|sus2|sus4|dim|aug|9)?$/);

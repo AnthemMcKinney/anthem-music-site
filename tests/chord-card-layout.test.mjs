@@ -42,3 +42,11 @@ test('Chord quality formatting is shared while minor remains baseline',()=>{
  assert.equal(format('More essential shapes'),'More essential shapes');
  assert.match(source,/>G, Cadd9, D, Em<\/h2>/);
 });
+
+ test('Objective 1 sevenths keep spoken labels and the D family returns to D',()=>{
+ for(const [id,label] of [['g7','G seventh'],['d7','D seventh'],['bar-g7-option','G seventh'],['bar-d7-option','D seventh'],['uke-c7-option','C seventh']]){
+  const chord=chords.find(c=>c.id===id);assert.equal(chordTitleParts(chord).subtitle,label);
+ }
+ const base=chords.find(c=>c.id==='bar-d'),option=chords.find(c=>c.id==='bar-d7-option'),standalone=chords.find(c=>c.id==='bar-d7');
+ assert.deepEqual([...base.variants],['bar-d7-option']);assert.equal(option.variantOf,base.id);assert.deepEqual([...option.frets],[...standalone.frets]);assert.equal(standalone.variantOf,undefined);
+});
