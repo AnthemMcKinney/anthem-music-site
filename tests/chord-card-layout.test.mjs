@@ -50,3 +50,21 @@ test('Chord quality formatting is shared while minor remains baseline',()=>{
  const base=chords.find(c=>c.id==='bar-d'),option=chords.find(c=>c.id==='bar-d7-option'),standalone=chords.find(c=>c.id==='bar-d7');
  assert.deepEqual([...base.variants],['bar-d7-option']);assert.equal(option.variantOf,base.id);assert.deepEqual([...option.frets],[...standalone.frets]);assert.equal(standalone.variantOf,undefined);
 });
+
+test('Keep minor m on the baseline and superscript only the seven',()=>{
+ const fn=source.slice(source.indexOf('function formatChordLabel('),source.indexOf('function objectiveThreeSubtitle('));
+ const format=vm.runInNewContext(`${fn};formatChordLabel`);
+ assert.equal(format('Bm7'),'<span class="chord-name">Bm<sup>7</sup></span>');
+ assert.equal(format('F♯m7'),'<span class="chord-name">F♯m<sup>7</sup></span>');
+});
+test('Objective 3 F options use compact labels without changing fingering order',()=>{
+ const ids=['f','f-mini-barre','f-middle','f-full'];
+ const family=ids.map(id=>chords.find(c=>c.id===id));
+ assert.deepEqual([...family[0].variants],ids.slice(1));
+ assert.deepEqual(family.map(c=>c.nextLabel),['Original','Alt 1','Alt 2','Full']);
+ assert.deepEqual(family.map(c=>c.frets.join(',')),['x,x,3,2,1,1','x,x,3,2,1,1','x,3,3,2,1,x','1,3,3,2,1,1']);
+ const fn=source.slice(source.indexOf('function objectiveThreeSubtitle('),source.indexOf('function chordCard('));
+ const subtitle=vm.runInNewContext(`${fn};objectiveThreeSubtitle`);
+ assert.deepEqual(family.map(subtitle),['Alternative shape','','','Barred']);
+ assert.equal(subtitle({id:'a-barre'}),'Barred');
+});

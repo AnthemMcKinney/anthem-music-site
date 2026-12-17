@@ -92,3 +92,5 @@ Each section card contains:
 - Chord-card Play and alternate-shape controls retain 44px hit areas and their fixed columns, with centered 36px rounded-square faces and unchanged centered icons.
 - Place exercise controls below their pattern. Keep Tempo, Drums, and Play together as an unbroken cluster. The strumming selector and count-in share the row on wider cards and wrap together above the cluster on narrow cards. Custom progression settings retain their existing builder workflow.
 - Chord Play and variation controls are softly rounded squares (10px radius), preserving their existing touch targets and centered glyphs. Card-bottom padding is 6px with no extra footnote-bottom padding.
+
+- Guitar Objective 3: keep the reserved caption row stable and limit visible navy copy to the F introduction and explicitly named barred forms. Keep technical fingering explanations in Notes. F cycles Original, Alt 1, Alt 2, Full; labels describe the next option. In Objectives 2–4, use larger chord-quality superscripts and leave the minor m on the baseline (Bm⁷). Preserve the shared arrow and Play controls.

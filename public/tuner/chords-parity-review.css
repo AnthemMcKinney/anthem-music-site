@@ -74,3 +74,9 @@ body[data-view=chords][data-view=chords] .objective-chords-card .chord-card .cho
 body[data-view=chords][data-view=chords] .objective-chords-card .chord-card .chord-card-heading > div:has(.chord-variant-nav){grid-template-columns:minmax(0,1fr) 96px!important;column-gap:clamp(6px,2vw,12px)!important}
 body[data-view=chords][data-view=chords] .objective-chords-card .chord-card .chord-card-heading .chord-variant-nav button{width:100%!important;gap:3px!important;padding:0 6px!important}
 body[data-view=chords][data-view=chords] .objective-chords-card .chord-card .chord-card-heading .chord-title-subheader{grid-column:1/-1!important}
+
+/* Keep the existing title/arrow/speaker layout while making chord qualities readable. */
+body[data-view=chords][data-view=chords] .objective-panel:is([data-objective="two"],[data-objective="three"],[data-objective="four"]) .objective-chords-card :is(.chord-card-heading h2,.chord-selector) .chord-name sup{font-size:.73em!important;vertical-align:super;line-height:0}
+body[data-view=chords][data-view=chords] .objective-panel:is([data-objective="two"],[data-objective="three"],[data-objective="four"]) .chord-variant-nav .chord-variant-destination sup{font-size:.8em!important;line-height:0}
+body[data-view=chords][data-view=chords] .objective-chords-card .chord-variant-nav .chord-variant-destination{white-space:normal;overflow-wrap:normal;text-align:center}
+body[data-view=chords][data-view=chords] .objective-chords-card .chord-variant-nav button svg{flex:none}

@@ -14,13 +14,13 @@ const chords=[
  {id:'c',name:'C',frets:['x',3,2,0,1,0],fingers:[0,3,2,0,1,0],anchors:[],variants:['c7'],tip:'Lead with finger 1, then place fingers 2 and 3.'},
  {id:'c7',name:'C7',variantOf:'c',relation:'chord-variation',frets:['x',3,2,3,1,0],fingers:[0,3,2,4,1,0],anchors:[],tip:'C7 adds finger 4 to the familiar C shape and often leads to F. Keep the recommended C shape secure before adding this variation.'},
  {id:'a',name:'A',frets:['x',0,2,2,2,0],fingers:[0,0,1,2,3,0],anchors:[],variants:['a-barre','a7'],tip:'Learn this three-finger A first. Keep fingers 1, 2, and 3 close together on fret 2.'},
- {id:'a-barre',name:'A · barred',measureName:'A',subtitle:'Barred shape',variantOf:'a',frets:['x',0,2,2,2,'x'],fingers:[0,0,1,1,1,0],bar:{fret:2,from:2,to:4},anchors:[],tip:'Bar fret 2 with finger 1. Mute both E strings. This shape makes the move from Bm to A much easier.'},
+ {id:'a-barre',name:'A · barred',measureName:'A',subtitle:'Barred',nextLabel:'Barred',variantOf:'a',frets:['x',0,2,2,2,'x'],fingers:[0,0,1,1,1,0],bar:{fret:2,from:2,to:4},anchors:[],tip:'Bar fret 2 with finger 1. Mute both E strings. This shape makes the move from Bm to A much easier.'},
  {id:'a7',name:'A7',variantOf:'a',relation:'chord-variation',frets:['x',0,2,0,2,0],fingers:[0,0,1,0,2,0],anchors:[],tip:'A7 is an open chord variation that often leads to D. Start with the recommended A major shape, then learn this open-center sound.'},
  {id:'dm',name:'Dm',frets:['x','x',0,2,3,1],fingers:[0,0,0,2,3,1],anchors:[],tip:'Lead with finger 3, then build the shape around it.'},
- {id:'f',name:'F-Alternative',measureName:'F',subtitle:'Alternative shape',frets:['x','x',3,2,1,1],fingers:[0,0,4,3,1,2],anchors:[],variants:['f-mini-barre','f-middle','f-full'],tip:'Play only D through high e. This is the first F shape in this lesson path.'},
- {id:'f-mini-barre',name:'F · top-string barre',measureName:'F',variantOf:'f',frets:['x','x',3,2,1,1],fingers:[0,0,3,2,1,1],bar:{fret:1,from:4,to:5},anchors:[],tip:'Use finger 1 as a small barre across B and high e. Play only the top four strings.'},
- {id:'f-middle',name:'F · middle strings',measureName:'F',variantOf:'f',frets:['x',3,3,2,1,'x'],fingers:[0,3,4,2,1,0],anchors:[],tip:'The x3321x voicing keeps the sound in the middle four strings. Mute both E strings.'},
- {id:'f-full',name:'F · full barre',variantOf:'f',frets:[1,3,3,2,1,1],fingers:[1,3,4,2,1,1],bar:{fret:1,from:0,to:5},anchors:[],tip:'The full barre variation adds the two low strings. Save it until the smaller F is clean and comfortable.'},
+ {id:'f',name:'F-Alternative',measureName:'F',subtitle:'Alternative shape',nextLabel:'Original',frets:['x','x',3,2,1,1],fingers:[0,0,4,3,1,2],anchors:[],variants:['f-mini-barre','f-middle','f-full'],tip:'Play only D through high e. This is the first F shape in this lesson path.'},
+ {id:'f-mini-barre',name:'F · top-string barre',measureName:'F',nextLabel:'Alt 1',variantOf:'f',frets:['x','x',3,2,1,1],fingers:[0,0,3,2,1,1],bar:{fret:1,from:4,to:5},anchors:[],tip:'Use finger 1 as a small barre across B and high e. Play only the top four strings.'},
+ {id:'f-middle',name:'F · middle strings',measureName:'F',nextLabel:'Alt 2',variantOf:'f',frets:['x',3,3,2,1,'x'],fingers:[0,3,4,2,1,0],anchors:[],tip:'The x3321x voicing keeps the sound in the middle four strings. Mute both E strings.'},
+ {id:'f-full',name:'F · full barre',nextLabel:'Full',variantOf:'f',frets:[1,3,3,2,1,1],fingers:[1,3,4,2,1,1],bar:{fret:1,from:0,to:5},anchors:[],tip:'The full barre variation adds the two low strings. Save it until the smaller F is clean and comfortable.'},
  {id:'b',name:'B',variants:['b5-two','b5-three','b-small','b7','b7-short'],subtitle:'A-string major shape · starts at fret 2',frets:['x',2,4,4,4,2],fingers:[0,1,3,3,3,1],bar:{fret:2,from:1,to:5},anchors:[],tip:'Move the A-major shape to fret 2. Finger 1 becomes the nut; start the strum on the A string and mute low E.'},
  {id:'bm',name:'Bm',variants:['bm7'],subtitle:'A-string minor shape · starts at fret 2',frets:['x',2,4,4,3,2],fingers:[0,1,3,4,2,1],bar:{fret:2,from:1,to:5},anchors:[],tip:'Move the Am shape to fret 2. Keep finger 1 across A through high e and mute low E.'},
  {id:'f-sharp',name:'F♯',variants:['fs5-two','fs5-three','f-sharp-7'],subtitle:'E-string major shape · starts at fret 2',frets:[2,4,4,3,2,2],fingers:[1,3,4,2,1,1],bar:{fret:2,from:0,to:5},anchors:[],tip:'Move the E-major shape to fret 2. The root on low E names the chord F♯.'},
@@ -126,8 +126,9 @@ function formatChordLabel(label){
  const match=label.match(/^([A-G](?:♯|♭|#|b)?)(m|5|7|maj7|m7|add9|sus2|sus4|dim|aug|9)?$/);
  if(!match)return label;
  const [,root,quality='']=match;
- return `<span class="chord-name">${root}${quality==='m'?'m':quality?`<sup>${quality}</sup>`:''}</span>`;
+ return `<span class="chord-name">${root}${quality==='m'||quality==='m7'?'m':''}${quality==='m7'?'<sup>7</sup>':quality&&quality!=='m'?`<sup>${quality}</sup>`:''}</span>`;
 }
+function objectiveThreeSubtitle(c){return ({'a-barre':'Barred',f:'Alternative shape','f-full':'Barred'})[c.id]||'';}
 function chordCard(c){const kind=c.shapeLabel?'ALTERNATE SHAPE':c.variantOf?(c.relation==='chord-variation'?'CHORD VARIATION':'ALTERNATE SHAPE'):'RECOMMENDED SHAPE',title=chordTitleParts(c);return `<article class="chord-card" data-chord-card="${c.id}"><div class="chord-card-heading"><div><span>${kind}</span><h2>${formatChordLabel(title.title)}</h2>${title.subtitle?`<p class="chord-title-subheader"${title.powerChord?' data-power-chord':'' }>${title.subtitle}</p>`:''}</div><button type="button" class="play-chord" data-play-chord="${c.id}" aria-label="Play ${c.name} chord" title="Play ${c.name} chord" aria-pressed="false">${speakerIcon()}</button></div>${diagram(c)}${variationLinks(c)}</article>`;}
 const cards=ids=>ids.map(id=>chordCard(byId[id])).join('');
 const chordButton=id=>`<button class="preview-chord" data-preview-chord="${id}" aria-label="Show ${byId[id].name} chord">${formatChordLabel(byId[id].measureName||byId[id].name)}</button>`;
@@ -474,6 +475,14 @@ export function initChords(){
   const selector=panel.querySelector(':scope > .chord-selector'),grid=panel.querySelector(':scope > .chord-grid');
   if(selector)chordsCard.append(selector);
   if(grid)chordsCard.append(grid);
+  if(panel.dataset.course==='guitar'&&panel.dataset.objective==='three')grid?.querySelectorAll('.chord-card').forEach(card=>{
+   const c=byId[card.dataset.chordCard],title=card.querySelector('h2');
+   const sub=card.querySelector('.chord-title-subheader')||document.createElement('p');
+   sub.className='chord-title-subheader';
+   const label=objectiveThreeSubtitle(c);sub.textContent=label||'\u00a0';
+   if(!label)sub.setAttribute('aria-hidden','true');
+   if(!sub.parentNode)title.after(sub);
+  });
   if(panel.dataset.objective==='one')grid?.querySelectorAll('.chord-card').forEach(card=>{
    const diagram=card.querySelector('.chord-diagram'),guide=document.createElement('div');
    const chord=byId[card.dataset.chordCard],hasOpen=chord.frets.includes(0),hasMuted=chord.frets.includes('x'),markKey=[hasOpen?'<span><i class="open-string-symbol" aria-hidden="true"></i> Open</span>':'',hasMuted?'<span aria-label="Muted, do not play"><i class="muted-string-symbol" aria-hidden="true">×</i> Muted</span>':''].join('');
