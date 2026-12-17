@@ -96,3 +96,5 @@ Each section card contains:
 - Guitar Objective 3: keep the reserved caption row stable and limit visible navy copy to the F introduction and explicitly named barred forms. Keep technical fingering explanations in Notes. F cycles Original, Alt 1, Alt 2, Full; labels describe the next option. In Objectives 2–4, use larger chord-quality superscripts and leave the minor m on the baseline (Bm⁷). Preserve the shared arrow and Play controls.
 
 - Spoken labels name specific chords as E seven, G seven, or B minor seven. Use seventh when discussing the chord type or interval, not when reading the chord symbol aloud.
+
+- Keep one chord-symbol quick-reference table per instrument path, inside the existing collapsed Objective 1 Notes. Use the Quick Definitions style and avoid repeating it in later objectives.

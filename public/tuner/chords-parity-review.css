@@ -80,3 +80,8 @@ body[data-view=chords][data-view=chords] .objective-panel:is([data-objective="tw
 body[data-view=chords][data-view=chords] .objective-panel:is([data-objective="two"],[data-objective="three"],[data-objective="four"]) .chord-variant-nav .chord-variant-destination sup{font-size:.8em!important;line-height:0}
 body[data-view=chords][data-view=chords] .objective-chords-card .chord-variant-nav .chord-variant-destination{white-space:normal;overflow-wrap:normal;text-align:center}
 body[data-view=chords][data-view=chords] .objective-chords-card .chord-variant-nav button svg{flex:none}
+
+.chord-symbol-reference table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:.875rem;line-height:1.4}
+.chord-symbol-reference th,.chord-symbol-reference td{padding:.35rem .4rem;vertical-align:top;border-bottom:1px solid color-mix(in srgb,currentColor 20%,transparent);overflow-wrap:anywhere}
+.chord-symbol-reference th:first-child{width:40%}
+.chord-symbol-reference tbody th{font-weight:650}

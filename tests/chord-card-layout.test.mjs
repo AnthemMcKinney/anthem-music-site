@@ -68,3 +68,13 @@ test('Objective 3 F options use compact labels without changing fingering order'
  assert.deepEqual(family.map(subtitle),['Alternative shape','','','Barred']);
  assert.equal(subtitle({id:'a-barre'}),'Barred');
 });
+
+test('Objective 1 chord reference distinguishes major, minor, and dominant seventh',()=>{
+ const section=source.slice(source.indexOf('const chordSymbolRows='),source.indexOf('function techniqueCallout('));
+ const html=vm.runInNewContext(`${section};chordSymbolReference()`);
+ assert.match(html,/C7<\/th><td>Dominant seventh/);
+ assert.match(html,/Cmaj7 · CM7 · C△7 · C△<\/th><td>Major seventh/);
+ assert.match(html,/Cm7 · Cmin7 · C−7<\/th><td>Minor seventh/);
+ assert.equal((html.match(/scope="row"/g)||[]).length,8);
+ assert.match(source,/if\(definitions\)\{body.append\(definitions\);body.insertAdjacentHTML\('beforeend',chordSymbolReference\(\)\);\}/);
+});
