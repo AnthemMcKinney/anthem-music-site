@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  path="/tuner-privacy"
+  title="Anthem Tuner Privacy Policy | Anthem Music"
+  description="How the Anthem Tuner Android app uses microphone access, stores preferences, and handles links to the Student Portal."
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Anthem Tuner</span>
+      <h1>Privacy policy</h1>
+      <p class="lead">This policy covers the Anthem Tuner Android app from Anthem Music LLC.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container policy">
+      <h2>Microphone access</h2>
+      <p>The app requests microphone permission only when you use Auto tuning. It processes microphone input on your device in real time to detect pitch and show whether you're in tune. Anthem Tuner does not record, store, or transmit microphone audio. You can deny or revoke microphone access in Android Settings. Microphone-based tuning won't work without that permission.</p>
+
+      <h2>Preferences on your device</h2>
+      <p>The app stores preferences, such as your chosen theme, and may cache app files on your device. These stay on the device until you clear Anthem Tuner's app storage in Android Settings or uninstall the app. Android may back up or restore app data according to your device settings.</p>
+
+      <h2>Student Portal and other links</h2>
+      <p>Anthem Tuner does not require an account and starts from files packaged with the app. The Student Portal, credits links, and this policy are optional links that open separately. The Student Portal is provided through My Music Staff; information you enter there is handled by that service under its own privacy practices.</p>
+
+      <h2>Questions or requests</h2>
+      <p>If you email us, we use the information you provide to respond. For privacy questions or requests, contact Anthem Music LLC at <a href="mailto:danbrady@anthemmusic.net">danbrady@anthemmusic.net</a> or visit our <a href="/contact/">contact page</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-hero { background: var(--cream-soft); padding: clamp(2.5rem,5vw,4rem) 0; }
+  .page-hero .container, .policy { max-width: 760px; }
+  .page-hero h1 { margin-bottom: 1rem; }
+  .policy h2 { margin-bottom: 0.5rem; }
+  .policy p + h2 { margin-top: 2rem; }
+</style>
