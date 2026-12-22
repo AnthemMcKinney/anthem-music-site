@@ -11,6 +11,7 @@ const bookLinks = [
   { label: "Private Lessons", href: "/schedule", sub: "Free consultation" },
   { label: "Group Classes", href: "/book-a-class", sub: "First class free" },
   { label: "Live Music for Events", href: "/book-a-performer", sub: "Parties & weddings" },
+  { label: "Something Else?", href: "/get-started#meet-with-dan", sub: "Meet with Dan" },
 ];
 ---
 <header class="site-header">
@@ -37,9 +38,8 @@ const bookLinks = [
       <a href={portalUrl} class="btn parent-login">Student Login</a>
 
       <div class="nav-dd nav-book" id="navBook">
-        <button class="btn btn-primary nav-cta" aria-haspopup="true" aria-expanded="false">
-          Book <span class="caret" aria-hidden="true">▾</span>
-        </button>
+        <a href="/get-started" class="btn btn-primary nav-cta">Book</a>
+        <button type="button" class="book-options-toggle" aria-label="Show booking options" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">▾</span></button>
         <div class="book-menu" role="menu" aria-label="Booking options">
           {bookLinks.map((b) => (
             <a href={b.href} role="menuitem"><strong>{b.label}</strong><span>{b.sub}</span></a>
@@ -49,9 +49,12 @@ const bookLinks = [
       </div>
     </nav>
 
-    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" id="navToggle">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="compact-actions">
+      <a href="/get-started" class="btn btn-primary compact-book">Book</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" id="navToggle">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 
   <nav class="nav-mobile" id="navMobile" aria-label="Mobile navigation">
@@ -65,7 +68,7 @@ const bookLinks = [
     <a href={portalUrl} class="btn parent-login">Student Login</a>
     <span class="mobile-book-label">Book</span>
     {bookLinks.map((b) => <a href={b.href} class="mobile-book-link">{b.label}</a>)}
-    <a href="/get-started" class="btn btn-primary">Get Started</a>
+    <a href="/get-started" class="btn btn-primary">See All Booking Options</a>
   </nav>
 </header>
 
@@ -127,18 +130,33 @@ const bookLinks = [
   .book-menu a:hover strong, .about-menu a:hover { color: var(--orange-dark); }
   .book-menu-all { margin-top: 0.3rem; border-top: 1px solid var(--line); color: var(--orange) !important; font-weight: 600; font-size: 0.9rem; padding-top: 0.7rem !important; }
 
+  .nav-book .nav-cta { border-radius: var(--radius) 0 0 var(--radius); padding-right: 0.9rem; }
+  .book-options-toggle { align-self: stretch; background: var(--orange); color: var(--white); border: 0; border-left: 1px solid rgba(255,255,255,.4); border-radius: 0 var(--radius) var(--radius) 0; padding: 0 0.65rem; cursor: pointer; }
+  .book-options-toggle:hover, .book-options-toggle:focus-visible { background: var(--orange-dark); }
+  .compact-actions { display: none; align-items: center; gap: 0.7rem; flex-shrink: 0; }
+  .compact-book { padding: 0.4rem 0.9rem; font-size: 0.95rem; white-space: nowrap; }
   .nav-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 8px; }
   .nav-toggle span { width: 26px; height: 2px; background: var(--navy); transition: .3s; }
   .nav-mobile { display: none; flex-direction: column; padding: 1rem var(--pad) 1.5rem; gap: 0.5rem; border-top: 1px solid var(--line); background: var(--white); }
   .nav-mobile a:not(.btn) { color: var(--navy); font-weight: 500; padding: 0.6rem 0; }
-  .nav-mobile.open { display: flex; }
+  .nav-mobile.open { display: flex; max-height: calc(100dvh - 74px); overflow-y: auto; }
   .mobile-book-label { margin-top: 0.4rem; padding-top: 0.6rem; border-top: 1px solid var(--line); color: var(--gray); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
   .nav-mobile a.mobile-book-link { padding-left: 0.6rem; }
 
   @media (max-width: 1220px) {
     .nav-desktop { display: none; }
-    .nav-toggle { display: flex; }
+    .compact-actions, .nav-toggle { display: flex; }
   }
+  @media (max-width: 480px) {
+    .header-inner { gap: 0.5rem; padding-inline: 0.85rem; }
+    .brand { gap: 0.35rem; }
+    .brand-logo { height: 39px; }
+    .brand-text { font-size: 1.15rem; white-space: nowrap; }
+    .compact-actions { gap: 0.25rem; }
+    .compact-book { padding: 0.4rem 0.65rem; }
+    .nav-toggle { padding: 6px; }
+  }
+  @media (min-width: 1221px) { .nav-mobile.open { display: none; } }
 </style>
 
 <script>
