@@ -32,10 +32,10 @@ const doors = [
   {
     kicker: "Something Else?",
     title: "Meet with Dan",
-    body: "Have a special request, a question about your current lessons, a partnership idea, or an interest in teaching at Anthem? Let Dan know what you would like to discuss and arrange a time to talk.",
-    cta: "Request a Meeting",
-    href: "mailto:danbrady@anthemmusic.net?subject=Meeting%20request%20-%20Anthem%20Music",
-    note: "By appointment · clients & prospective instructors",
+    body: "Have a special request, a question about your current lessons, a partnership idea, or an interest in teaching at Anthem? Pick an available time to meet with Dan and tell him what you would like to discuss.",
+    cta: "Book a Meeting",
+    href: "/meet-with-dan",
+    note: "Free 30-minute meeting · clients & prospective instructors",
     id: "meet-with-dan",
   },
 ];
@@ -69,6 +69,7 @@ const doors = [
       </div>
 
       <p class="doors-help center">Still not sure which fits? Call or text us at <a href="tel:+14695009863">(469) 500-9863</a> - we're happy to help you choose.</p>
+      <div class="center meet-help"><a href="/meet-with-dan" class="meet-button">Book a Meeting with Dan</a></div>
     </div>
   </section>
 </Base>
@@ -102,6 +103,9 @@ const doors = [
 
   .doors-help { margin-top: 2.2rem; color: var(--gray); font-size: 0.95rem; }
   .doors-help a { color: var(--orange); font-weight: 500; }
+  .meet-help { margin-top: 1rem; }
+  .meet-button { display: inline-block; background: var(--orange); color: #fff; font-weight: 600; font-size: 0.9rem; padding: 0.65rem 1rem; border-radius: 10px; }
+  .meet-button:hover { background: var(--orange-dark); }
 
   @media (max-width: 860px) {
     .doors-grid { grid-template-columns: 1fr; gap: 1.1rem; }
