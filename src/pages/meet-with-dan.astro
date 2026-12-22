@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base path="/meet-with-dan" title="Meet with Dan | Anthem Music McKinney" description="Book a free 30-minute meeting with Dan Brady at Anthem Music in downtown McKinney.">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow" style="justify-content:center;">Meet with Dan</span>
+      <h1 class="center">Let's talk.</h1>
+      <p class="lead mx-auto center">Have a question about Anthem, a special request, an idea for a partnership, or an interest in teaching here? Pick a time to meet with Dan at the studio.</p>
+      <p class="center details">Free · 30 minutes · Downtown McKinney</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:1.5rem;">
+    <div class="container widget-wrap">
+      <p class="center intro">This is a one-time appointment, not enrollment in music lessons. Choose an available time below and tell us what you'd like to discuss.</p>
+      <div id="mms-meeting">
+        <script is:inline src="https://app.mymusicstaff.com/Widget/v4/Widget.ashx?settings=eyJTY2hvb2xJRCI6InNjaF9Qc3RKNCIsIldlYnNpdGVJRCI6Indic190SnJKRyIsIldlYnNpdGVCbG9ja0lEIjoid2JiX3piRERXSncifQ=="></script>
+      </div>
+      <p class="center widget-help">No time that works? Call or text Dan at <a href="tel:+14695009863">(469) 500-9863</a> or <a href="mailto:danbrady@anthemmusic.net">send an email</a>.</p>
+      <p class="center widget-help">Looking for a new student consultation or another service? <a href="/get-started">See all booking options.</a></p>
+    </div>
+  </section>
+</Base>
+<style>
+  .page-hero { background: var(--cream-soft); padding: clamp(2.5rem,5vw,4rem) 0 2rem; }
+  .page-hero h1 { margin-bottom: 1rem; }
+  .details { color: var(--navy); font-weight: 600; margin-top: 1.2rem; }
+  .widget-wrap { max-width: 1040px; }
+  .intro { color: var(--gray); margin-bottom: 1.25rem; }
+  #mms-meeting { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 1rem; min-height: 400px; }
+  .widget-help { margin-top: 1.5rem; color: var(--gray); font-size: 0.95rem; }
+  .widget-help a { color: var(--orange); font-weight: 600; }
+</style>
