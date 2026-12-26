@@ -1,5 +1,5 @@
 /* Web-only navigation and shell. Android assets are not changed by this review branch. */
-.bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.bottom-nav{grid-template-columns:repeat(6,minmax(0,1fr))!important}
 .bottom-nav .scales-nav-icon svg{width:25px;height:25px;stroke-width:.9}
 .bottom-nav .scales-nav-icon circle{fill:currentColor;stroke:none}
 body[data-view=scales] .intro,body[data-view=scales] #tuner,body[data-view=scales] .metronome-view,body[data-view=scales] .chords-view{display:none}
@@ -13,3 +13,7 @@ body[data-view=scales] .app-shell{position:relative!important;inset:auto!importa
 .app-load-status button,.scales-view>button{padding:8px 12px;border:1px solid currentColor;border-radius:7px;background:var(--theme-surface,#fff);color:var(--theme-ink,#0d1f3c);font:inherit}
 
 @media(min-width:1440px){body[data-view=scales] .app-shell{max-width:1480px!important}}
+
+.bottom-nav .drums-nav-icon svg{width:25px;height:25px;stroke-width:1.35}.bottom-nav .drums-nav-icon ellipse{fill:none;stroke:currentColor}.bottom-nav .nav-item{min-width:0;white-space:nowrap}.drums-view[hidden]{display:none!important}.drums-view{min-width:0;padding:8px 0 calc(max(58px,7dvh) + env(safe-area-inset-bottom) + 28px)}
+body[data-view=drums]{height:auto!important;min-height:100dvh;overflow-x:hidden!important;overflow-y:auto!important}body[data-view=drums] .app-shell{position:relative!important;inset:auto!important;max-width:1180px!important;height:auto!important;min-height:0!important;margin:0 auto!important;transform:none!important;overflow:visible!important}
+@media(max-width:360px){.bottom-nav .nav-item{padding-inline:1px;font-size:9px}}

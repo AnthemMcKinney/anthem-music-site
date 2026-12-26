@@ -1,4 +1,4 @@
-import {installModuleSwipe} from './tuner/module-swipe.js?v=web-170-final';
+import {installModuleSwipe} from './tuner/module-swipe.js?v=web-182-drums';
 import {GreenReadingConfirmation} from './tuner/confirmation.js';
 import {formatNoteText} from './tuner/note-name.js';
 import {instruments,frequency,centsBetween,nearestNote,transposeNote,tuningLabel} from './tuner/tunings.js?v=web-170-final';
@@ -272,8 +272,8 @@ moreSection('Metronome and rhythm','<p><strong>Rhythm holds the music together.<
 moreSection('First-chord lessons','<p>First Chords follows a progressive lesson path for guitar, baritone ukulele, and standard ukulele. Chord shapes, transitions, strumming, and familiar progressions become more challenging one objective at a time.</p>');
 moreSection('Scales','<p>Learn guitar note names, connect scale patterns, and practice with tablature and backing tracks. Scales is part of the web app.</p>');
 moreSection('Strumming','<p>Strumming is part of First Chords because the rhythm and the chord shape need to work together. Choose your instrument and learning path in First Chords, then open the Strumming tab.</p><p>Start with the practice patterns and build toward the common, two-bar, and sixteenth-note patterns. Choose a chord in an exercise to hear that pattern with the shape you are learning; tap the chord name to see its diagram.</p>');
-moreSection('Privacy and credits','<p>Microphone audio stays on this device and is used only for live tuning. Recording credits and license details are included in the Tuner and sound help section.</p>');
-const copyright=document.createElement('p');copyright.className='more-copyright';copyright.textContent='© 2026 Anthem Music. All rights reserved.';const feedback=document.createElement('p');feedback.className='more-feedback';feedback.innerHTML='Please provide feedback to <a href="mailto:info@anthemmusic.net">info@anthemmusic.net</a>.';const version=document.createElement('p');version.className='app-version';version.textContent='Beta 3.7.171';moreBody.append(copyright,feedback,version);
+moreSection('Privacy and credits','<p>Microphone audio stays on this device and is used only for live tuning and drum timing detection; no microphone audio is saved. Recording credits and license details are included in the Tuner and sound help section.</p>');
+const copyright=document.createElement('p');copyright.className='more-copyright';copyright.textContent='© 2026 Anthem Music. All rights reserved.';const feedback=document.createElement('p');feedback.className='more-feedback';feedback.innerHTML='Please provide feedback to <a href="mailto:info@anthemmusic.net">info@anthemmusic.net</a>.';const version=document.createElement('p');version.className='app-version';version.textContent='Web 3.7.182';moreBody.append(copyright,feedback,version);
 const metronome=initMetronome(),chordsModule=initChords();
 // Keep Scales dependencies out of the core app startup path.
 const scalesView=document.createElement('section');scalesView.id='scales-view';scalesView.className='scales-view';scalesView.hidden=true;scalesView.setAttribute('aria-label','Guitar scales');document.querySelector('main').append(scalesView);
@@ -289,14 +289,29 @@ function loadScalesView(){
  }).finally(()=>{scalesLoading=null;});
 }
 const scalesModule={show(active){scalesView.hidden=!active;if(scalesController)scalesController.show(active);else if(active)loadScalesView();},stopPlayback(){scalesController?.stopPlayback();}};
-const bottomNav=document.createElement('nav'),tunerNav=document.createElement('button'),metronomeNav=document.createElement('button'),chordsNav=document.createElement('button'),scalesNav=document.createElement('button'),moreNav=document.createElement('button');
+// Drums loads lazily as a scoped component; it cannot block other app tools.
+const drumsView=document.createElement('section');drumsView.id='drums-view';drumsView.className='drums-view';drumsView.hidden=true;drumsView.setAttribute('aria-label','Drum practice');document.querySelector('main').append(drumsView);
+let drumsController=null,drumsLoading=null;
+function loadDrumsView(){
+ if(drumsController||drumsLoading)return;
+ const mount=document.createElement('div');drumsView.replaceChildren(mount);
+ drumsLoading=import('./drums/view.js?v=14').then(({initDrumsView})=>initDrumsView(mount)).then(controller=>{
+  drumsController=controller;controller.show(!drumsView.hidden);
+ }).catch(()=>{
+  drumsView.innerHTML='<p role="alert">Drums could not load. Your other tools are still available.</p><button type="button">Try again</button>';
+  drumsView.querySelector('button').addEventListener('click',loadDrumsView);
+ }).finally(()=>{drumsLoading=null;});
+}
+const drumsModule={show(active){drumsView.hidden=!active;if(drumsController)drumsController.show(active);else if(active)loadDrumsView();}};
+const bottomNav=document.createElement('nav'),tunerNav=document.createElement('button'),metronomeNav=document.createElement('button'),chordsNav=document.createElement('button'),scalesNav=document.createElement('button'),drumsNav=document.createElement('button'),moreNav=document.createElement('button');
 bottomNav.className='bottom-nav';bottomNav.setAttribute('aria-label','App tools');
 tunerNav.className='nav-item';tunerNav.innerHTML='<span class="nav-icon tuner-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3v7a3 3 0 0 0 6 0V3M12 13v8"/><path d="M6.5 7a5 5 0 0 0 0 6M17.5 7a5 5 0 0 1 0 6"/><path d="M4 5a8 8 0 0 0 0 10M20 5a8 8 0 0 1 0 10"/></svg></span><span>Tuner</span>';
 metronomeNav.className='nav-item';metronomeNav.innerHTML='<span class="nav-icon metronome-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8l3 17H5L8 4Z"/><path d="M7 17h10M11 17 15.5 3"/><rect class="metronome-weight" x="11.75" y="7.9" width="3" height="4.2" rx=".6" transform="rotate(18 13.25 10)"/></svg></span><span>Metronome</span>';
 chordsNav.className='nav-item';chordsNav.innerHTML='<span class="nav-icon chords-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="chord-nut" d="M5 2h14"/><path d="M5 2v20M7.8 2v20M10.6 2v20M13.4 2v20M16.2 2v20M19 2v20M5 8.67h14M5 15.33h14M5 22h14"/><circle cx="16.2" cy="5.34" r="1.65"/><circle cx="10.6" cy="12" r="1.65"/><circle cx="13.4" cy="12" r="1.65"/></svg></span><span>Chords</span>';
 scalesNav.className='nav-item';scalesNav.innerHTML='<span class="nav-icon scales-nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"><path class="scales-strings" d="M1 3h22M1 6.6h22M1 10.2h22M1 13.8h22M1 17.4h22M1 21h22"/><path class="scales-frets" d="M3 3v18M9 3v18M15 3v18M21 3v18"/><g fill="currentColor" stroke="none"><circle cx="6" cy="10.2" r="1.4"/><circle cx="6" cy="13.8" r="1.4"/><circle cx="12" cy="3" r="1.4"/><circle cx="12" cy="6.6" r="1.4"/><circle cx="12" cy="17.4" r="1.4"/><circle cx="12" cy="21" r="1.4"/><circle cx="18" cy="3" r="1.4"/><circle cx="18" cy="6.6" r="1.4"/><circle cx="18" cy="10.2" r="1.4"/><circle cx="18" cy="13.8" r="1.4"/><circle cx="18" cy="17.4" r="1.4"/><circle cx="18" cy="21" r="1.4"/></g></svg></span><span>Scales</span>';
+drumsNav.className='nav-item';drumsNav.innerHTML='<span class="nav-icon drums-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="11" rx="9" ry="3.4"/><path d="M3 11v7c0 1.9 4 3.4 9 3.4s9-1.5 9-3.4v-7M3 15l6 5 6-5 6 5M4 3l12 6M20 3L8 9"/></svg></span><span>Drums</span>';
 moreNav.className='nav-item';moreNav.innerHTML='<span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></span><span>More</span>';
-bottomNav.append(tunerNav,metronomeNav,chordsNav,scalesNav,moreNav);document.body.append(bottomNav);
+bottomNav.append(tunerNav,metronomeNav,chordsNav,scalesNav,drumsNav,moreNav);document.body.append(bottomNav);
 // Module fragments are routes, not anchors to sections below the Anthem header.
 history.scrollRestoration='manual';
 let moduleScrollFrame;
@@ -306,20 +321,20 @@ function resetModuleScroll(){
  moduleScrollFrame=requestAnimationFrame(()=>window.scrollTo({top:0,left:0,behavior:'instant'}));
 }
 function showView(view,{updateHash=true}={}){
- const metro=view==='metronome',chords=view==='chords',more=view==='more',scales=view==='scales',tuner=!metro&&!chords&&!more&&!scales;document.body.dataset.view=view;document.documentElement.dataset.view=view;moreView.hidden=!more;
- [[tunerNav,tuner],[metronomeNav,metro],[chordsNav,chords],[scalesNav,scales],[moreNav,more]].forEach(([item,active])=>{item.classList.toggle('active',active);item.setAttribute('aria-current',active?'page':'false');});
- document.querySelector('.edition').textContent=metro?'THE METRONOME':chords?'FIRST CHORDS':scales?'SCALES':more?'MORE':'THE TUNER';
+ const metro=view==='metronome',chords=view==='chords',more=view==='more',scales=view==='scales',drums=view==='drums',tuner=!metro&&!chords&&!more&&!scales&&!drums;document.body.dataset.view=view;document.documentElement.dataset.view=view;moreView.hidden=!more;
+ [[tunerNav,tuner],[metronomeNav,metro],[chordsNav,chords],[scalesNav,scales],[drumsNav,drums],[moreNav,more]].forEach(([item,active])=>{item.classList.toggle('active',active);item.setAttribute('aria-current',active?'page':'false');});
+ document.querySelector('.edition').textContent=metro?'THE METRONOME':chords?'FIRST CHORDS':scales?'SCALES':drums?'DRUMS':more?'MORE':'THE TUNER';
  // Explicit hidden state remains correct even when a stylesheet fails to load.
  document.querySelector('.intro').hidden=!tuner;document.querySelector('#tuner').hidden=!tuner;document.querySelector('.metronome-view').hidden=!metro;document.querySelector('.chords-view').hidden=!chords;
- scalesModule.show(scales);
+ scalesModule.show(scales);drumsModule.show(drums);
  if(!tuner){referenceRequest++;clearTimeout(referenceTimer);engine.stopReference();playUntil=0;clear();resumeWanted=false;if(listening||starting)stopListening();}if(!metro)metronome.stop();else metronome.resumeVisual();if(!chords)chordsModule.stopPlayback();else chordsModule.syncSound();if(updateHash&&location.hash!==`#${view}`)history.pushState(null,'',`#${view}`);
  resetModuleScroll();
 }
 installModuleSwipe({current:()=>document.body.dataset.view,navigate:showView});
-tunerNav.onclick=()=>showView('tuner');metronomeNav.onclick=()=>showView('metronome');chordsNav.onclick=()=>showView('chords');scalesNav.onclick=()=>showView('scales');moreNav.onclick=()=>showView('more');
-function restoreModuleRoute(){const view=['metronome','chords','scales','more'].includes(location.hash.slice(1))?location.hash.slice(1):'tuner';if(document.body.dataset.view!==view)showView(view,{updateHash:false});else resetModuleScroll();}
+tunerNav.onclick=()=>showView('tuner');metronomeNav.onclick=()=>showView('metronome');chordsNav.onclick=()=>showView('chords');scalesNav.onclick=()=>showView('scales');drumsNav.onclick=()=>showView('drums');moreNav.onclick=()=>showView('more');
+function restoreModuleRoute(){const view=['metronome','chords','scales','drums','more'].includes(location.hash.slice(1))?location.hash.slice(1):'tuner';if(document.body.dataset.view!==view)showView(view,{updateHash:false});else resetModuleScroll();}
 window.addEventListener('hashchange',restoreModuleRoute);
 window.addEventListener('popstate',restoreModuleRoute);
 renderInstrument();
-showView(location.hash==='#metronome'?'metronome':location.hash==='#chords'?'chords':location.hash==='#scales'?'scales':location.hash==='#more'?'more':'tuner',{updateHash:false});
+showView(location.hash==='#metronome'?'metronome':location.hash==='#chords'?'chords':location.hash==='#scales'?'scales':location.hash==='#drums'?'drums':location.hash==='#more'?'more':'tuner',{updateHash:false});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});

@@ -68,3 +68,6 @@ Before changing UI, identify the closest existing example and state which classe
 - Test live/long values and alternate instruments, not only empty-state dashes. Verify labels remain readable and do not collide at breakpoint edges. Deliberate breathing room below a completed tool is preferable to arbitrarily oversized controls.
 
 - Module swipes follow the bottom-menu order without wrapping and use the existing route/audio cleanup. Only deliberate single-finger horizontal gestures on noninteractive background qualify; exclude controls, strings/fretboards, chord grids, disclosures, dialogs and edge starts. Cancel scrolling, multi-touch and interrupted gestures. Preserve native vertical scrolling and existing chord variation swipes. The pitch grid uses a quiet 70% surface / 30% cream mix; retain its green accuracy lane and dark fretboard.
+
+## Drum practice web integration
+- Six-button web navigation uses existing 25px outlined icon language and shared header. Drums sits between Scales and More. The approved standalone trainer is scoped in a lazy-loaded component, with its own fixed-test-tempo logic and practice/test controls unchanged. Leaving Drums, hiding the page or navigating away stops audio and microphone; progress stays device-local.

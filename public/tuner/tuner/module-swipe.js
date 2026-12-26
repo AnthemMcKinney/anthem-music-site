@@ -1,7 +1,7 @@
 // Module gestures deliberately avoid every existing interactive surface.
 export function installModuleSwipe({root=document,current,navigate,width=()=>innerWidth,now=()=>performance.now()}){
- const order=['tuner','metronome','chords','scales','more'];
- const excluded='button,a,input,select,textarea,label,summary,details,dialog,[role="dialog"],canvas,[role="button"],[role="slider"],[contenteditable]:not([contenteditable="false"]),.strings,.guitar-neck,.chord-grid,.chord-selector,.chord-variant-nav,.fretboard,.fretboard-shell,.bottom-nav';
+ const order=['tuner','metronome','chords','scales','drums','more'];
+ const excluded='button,a,input,select,textarea,label,summary,details,dialog,[role="dialog"],canvas,[role="button"],[role="slider"],[contenteditable]:not([contenteditable="false"]),.strings,.guitar-neck,.chord-grid,.chord-selector,.chord-variant-nav,.fretboard,.fretboard-shell,.bottom-nav,#drums-view';
  let gesture=null,suppressed=null;
  const cancel=()=>{gesture=null;};
  const valid=(t)=>t.clientX>=24&&t.clientX<=width()-24;
