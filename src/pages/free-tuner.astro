@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 const tools = [
   {
     name: "Instrument tuner",
-    body: "Tune guitar, ukulele, bass, violin, and banjo by ear or with the mic. Standard and alternate tunings, with a clear in-tune indicator built for beginners.",
+    body: "Tune guitar, ukulele, bass, violin, banjo, and saxophone by ear or with the mic. Standard and alternate tunings, with a clear in-tune indicator built for beginners.",
   },
   {
     name: "Metronome",
@@ -14,21 +14,29 @@ const tools = [
     name: "Chords & strumming trainer",
     body: "A beginner chord library with real shapes finger by finger, and interactive strumming exercises that show every down- and up-stroke in time and play the pattern back so you can follow along.",
   },
+  {
+    name: "Guitar scales",
+    body: "Connect notes and scale patterns across the fretboard with guided diagrams, tablature, and backing tracks.",
+  },
+  {
+    name: "Drum practice",
+    body: "Build rhythmic control through four objectives and progressive rudiments, with written sticking, continuous practice loops, and fixed-tempo timing tests.",
+  },
 ];
 ---
 <Base
   path="/free-tuner"
-  title="Free Online Tuner, Metronome & Chord Trainer | Anthem Music"
-  description="Free tuner for guitar, ukulele, bass, violin and banjo, plus a metronome and strumming trainer. No account, nothing to subscribe to.">
+  title="Anthem Practice App | Tuner, Chords, Scales & Drums"
+  description="Free browser practice tools: instrument tuner, metronome, chords, strumming, guitar scales, and drum exercises.">
 
   <section class="page-hero">
     <div class="container">
       <span class="eyebrow" style="justify-content:center;">Free · No account · Nothing to install</span>
-      <h1 class="center">A free tuner, metronome &amp; chord trainer</h1>
-      <p class="lead mx-auto center">Built by Anthem Music for our own students - and free for anyone. Tune your instrument, build steady rhythm, and learn your first chords right in your browser.</p>
+      <h1 class="center">The Anthem Practice App</h1>
+      <p class="lead mx-auto center">Built by Anthem Music for our own students - and free for anyone. Tune your instrument, build steady rhythm, learn your first chords, connect guitar scales, and build drum technique right in your browser.</p>
       <div class="ft-hero-actions">
-        <a href="/tuner/" class="btn btn-primary">Open the free tuner →</a>
-        <a href="/tuner/#chords" class="btn btn-outline">See the chord &amp; strumming trainer</a>
+        <a href="/tuner/" class="btn btn-primary">Open the Practice App →</a>
+        <a href="/tuner/#chords" class="btn btn-outline">Explore chords &amp; strumming</a>
       </div>
     </div>
   </section>
@@ -45,8 +53,8 @@ const tools = [
       </div>
 
       <div class="ft-note">
-        <h3>Genuinely free - here's the catch (there isn't one)</h3>
-        <p>No account, no email, no subscription, no ads. It works on phones, tablets, and computers, and you can add it to your home screen like an app. We built it for our students; we're just happy to share it.</p>
+        <h3>Free to use today</h3>
+        <p>No account, no email, no ads. The web app is currently free. It works on phones, tablets, and computers, and you can add it to your home screen like an app. We built it for our students; we're just happy to share it.</p>
         <a href="/tuner/" class="btn btn-primary">Launch the app →</a>
       </div>
 
@@ -57,13 +65,13 @@ const tools = [
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Anthem Music Tuner, Metronome & Chord Trainer",
+    "name": "Anthem Practice App",
     "url": "https://anthemmusic.net/tuner/",
     "applicationCategory": "MusicApplication",
     "operatingSystem": "Web browser",
-    "browserRequirements": "Requires a modern web browser with microphone access for tuning.",
+    "browserRequirements": "Requires a modern web browser; microphone access is optional for live tuning and timing tests.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "description": "A free browser-based tuner for guitar, ukulele, bass, violin and banjo, plus a metronome and a beginner chord library with interactive strumming exercises. No account required.",
+    "description": "A free browser-based instrument tuner, metronome, chord and strumming trainer, guitar scales, and drum practice. No account required.",
     "publisher": { "@type": "Organization", "name": "Anthem Music", "url": "https://anthemmusic.net" }
   })} />
 </Base>
@@ -73,7 +81,7 @@ const tools = [
   .page-hero h1 { margin-bottom: 1rem; }
   .ft-hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.8rem; }
   .ft-wrap { max-width: 1040px; }
-  .ft-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; }
+  .ft-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.3rem; }
   .ft-card { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 1.5rem 1.6rem; }
   .ft-card h2 { color: var(--navy); font-size: 1.25rem; margin-bottom: 0.5rem; }
   .ft-card p { color: var(--gray); font-size: 0.96rem; line-height: 1.6; margin: 0; }

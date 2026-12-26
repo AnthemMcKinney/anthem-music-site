@@ -1,6 +1,6 @@
 ---
 // Primary nav. Instructors now lives under the About dropdown (it's part of "who we
-// are"), which frees a top-level slot for Free Tuner without crowding the bar.
+// are"), which frees a top-level slot for Practice App without crowding the bar.
 const portalUrl = "/student-login";
 const aboutLinks = [
   { label: "About Us", href: "/about" },
@@ -33,7 +33,7 @@ const bookLinks = [
 
       <a href="/blog">Blog</a>
       <a href="/contact">Contact</a>
-      <a href="/free-tuner" class="nav-tuner">Free Tuner</a>
+      <a href="/tuner/" class="btn nav-tuner">Practice App</a>
 
       <a href={portalUrl} class="btn parent-login">Student Login</a>
 
@@ -50,6 +50,7 @@ const bookLinks = [
     </nav>
 
     <div class="compact-actions">
+      <a href="/tuner/" class="btn compact-practice">Practice App</a>
       <a href="/get-started" class="btn btn-primary compact-book">Book</a>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" id="navToggle">
         <span></span><span></span><span></span>
@@ -64,7 +65,7 @@ const bookLinks = [
     <a href="/faq">FAQ</a>
     <a href="/blog">Blog</a>
     <a href="/contact">Contact</a>
-    <a href="/free-tuner">Free Tuner</a>
+    <a href="/tuner/">Practice App</a>
     <a href={portalUrl} class="btn parent-login">Student Login</a>
     <span class="mobile-book-label">Book</span>
     {bookLinks.map((b) => <a href={b.href} class="mobile-book-link">{b.label}</a>)}
@@ -95,7 +96,8 @@ const bookLinks = [
     color: var(--navy); font-weight: 500; font-size: 0.98rem; position: relative;
   }
   .nav-desktop > a:not(.parent-login):hover { color: var(--orange); }
-  .nav-tuner { color: var(--orange-dark) !important; font-weight: 600 !important; }
+  .nav-tuner, .compact-practice { background: var(--navy); color: var(--white) !important; font-weight: 600 !important; padding: 0.6rem 0.9rem; font-size: 0.9rem; white-space: nowrap; }
+  .nav-tuner:hover, .compact-practice:hover { background: var(--orange-dark); color: var(--white) !important; }
   .nav-cta { padding: 0.6rem 1.3rem; font-size: 0.95rem; }
   .nav-cta .caret, .nav-dd-trigger .caret { font-size: 0.8em; margin-left: 0.15rem; }
 
@@ -150,12 +152,18 @@ const bookLinks = [
   @media (max-width: 480px) {
     .header-inner { gap: 0.5rem; padding-inline: 0.85rem; }
     .brand { gap: 0.35rem; }
-    .brand-logo { height: 39px; }
-    .brand-text { font-size: 1.15rem; white-space: nowrap; }
+    .brand-logo { height: 39px; width: 36px; object-fit: contain; }
+    .brand-text { font-size: 1rem; white-space: nowrap; }
+    .brand-sub { margin-left: 0.15rem; }
     .compact-actions { gap: 0.25rem; }
-    .compact-book { padding: 0.4rem 0.65rem; }
-    .nav-toggle { padding: 6px; }
+    .compact-book { padding: 0.4rem 0.5rem; font-size: 0.8rem; }
+    .compact-practice { padding: 0.4rem 0.45rem; font-size: 0.75rem; }
+    .compact-actions { gap: 0.3rem; }
+    .nav-toggle { padding: 4px; }
+    .nav-toggle span { width: 22px; }
   }
+  @media (max-width: 365px) { .header-inner { padding-inline: 0.5rem; gap: 0.25rem; } .brand-text { font-size: 1rem; } .brand-logo { height: 34px; width: 31px; } .compact-practice { padding-inline: 0.35rem; } .compact-book { padding-inline: 0.45rem; } .nav-toggle { padding: 3px; } }
+  @media (max-width: 345px) { .brand-text { font-size: 0.85rem; } .compact-practice { font-size: 0.7rem; padding-inline: 0.35rem; } .compact-book { font-size: 0.74rem; padding-inline: 0.35rem; } .compact-actions { gap: 0.2rem; } }
   @media (min-width: 1221px) { .nav-mobile.open { display: none; } }
 </style>
 
