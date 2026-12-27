@@ -11,11 +11,14 @@ let loopEnabled=false, output=null, sourceNode=null, micCheck=false, micReady=fa
 const fmtTime=sec=>Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
 let objective=0, selected=0, session=null, raf=0, serial=0, media=null,url=null,midi=null,stream=null,ctx=null,detector=null;
 const clamp=x=>Math.min(160,Math.max(40,Math.round(Number(x)||85)));
-let saved={};try{saved=JSON.parse(localStorage.getItem('anthem-drum-master-v4')||'{}')}catch{}
-const save=()=>{try{localStorage.setItem('anthem-drum-master-v4',JSON.stringify(saved))}catch{}};
+function readProgress(key){try{const value=JSON.parse(localStorage.getItem(key)||'{}');return value&&typeof value==='object'&&!Array.isArray(value)?value:{}}catch{return {}}}
+let saved=readProgress('anthem-drum-master-v4'),earned=readProgress('anthem-drum-earned-v1');
+// Preserve existing earned mastery; streaks still track consecutive perfect tests per input.
+for(const [key,value] of Object.entries(saved))if(value===4)earned[key]=true;
+const save=()=>{try{localStorage.setItem('anthem-drum-earned-v1',JSON.stringify(earned));localStorage.setItem('anthem-drum-master-v4',JSON.stringify(saved))}catch{}};
 const TEST_BARS=4;
 const storeFor=(d,bpm,bars,input)=>d.id+':'+bpm+':'+bars+':'+input;
-const mastered=d=>Object.entries(saved).some(([k,v])=>k.startsWith(d.id+':'+defaultTempo(d)+':')&&k.split(':')[2]===String(TEST_BARS)&&v>=4);
+const mastered=d=>Object.entries(earned).some(([k,v])=>k.startsWith(d.id+':'+defaultTempo(d)+':')&&k.split(':')[2]===String(TEST_BARS)&&v===true);
 function activeDrill(){return [...objectives[objective].drills,objectives[objective].groove][selected]}
 function available(){return objectives[objective].drills.every(mastered)}
 function audioCategory(type){try{if(navigator.audioSession)navigator.audioSession.type=type}catch{}}
@@ -163,13 +166,15 @@ function frame(){
 }
 function hit(source){
  const a=session;if(!a||a.mode!=='test'||a.input!==source||!output||output.state!=='running')return;
- const t=output.currentTime-a.startAt-a.countin;if(t<0||t>=a.bars*4*a.beat)return;
+ const t=output.currentTime-a.startAt-a.countin;
+ // Keep count-in unscored, except the first target's normal early timing window.
+ if(t>=a.bars*4*a.beat||t<0&&(a.targets[0]===undefined||Math.abs(t-a.targets[0])>a.tolerance))return;
  a.hits.push(t);const best=matchOnset(a.targets,a.marks,t,a.tolerance);if(best<0){a.extra++;$('#extra-count').textContent='Extra: '+a.extra;$('#extra-count').classList.add('flash');setTimeout(()=>$('#extra-count')?.classList.remove('flash'),220)}
  applyFeedback(a,t);$('#tap').classList.add('pressed');setTimeout(()=>$('#tap')?.classList.remove('pressed'),80);
 }
 function finish(){
  const a=session;if(!a)return;if(a.mode!=='test'){const sec=Math.floor(Math.min(a.stopAt,Math.max(a.total,output.currentTime-a.startAt)));stop('Practice complete');$('#practice-clock').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+' / 10:00'+(sec>=600?' · Goal reached!':'');$('#progress').value=100;return}
- const r=scoreHits(a.targets,a.hits,a.tolerance),key=storeFor(a.d,a.bpm,a.bars,a.input);saved[key]=r.score===100?Math.min(4,(saved[key]||0)+1):0;save();
+ const r=scoreHits(a.targets,a.hits,a.tolerance),key=storeFor(a.d,a.bpm,a.bars,a.input);saved[key]=r.score===100?Math.min(4,(saved[key]||0)+1):0;if(saved[key]===4)earned[key]=true;save();
  applyFeedback(a,Infinity);stop('Test complete');$('#progress').value=100;$('#extra-count').hidden=false;$('#extra-count').textContent='Extra: '+r.extra;
  $('#result').innerHTML='<div class="result-card"><strong class="score-number">'+r.score+'%</strong><p>'+r.matched+' / '+a.targets.length+' matched · '+r.missed+' missed · '+r.extra+' extra</p><p>'+r.onTime+' centered · '+r.early+' slightly early · '+r.late+' slightly late</p><p>'+(r.score===100?'Perfect timing window! '+saved[key]+'/4 consecutive at these settings.':'Keep practicing this pattern at the same tempo.')+'</p><details><summary>Review timing by measure</summary><div class="review">'+Array.from({length:a.bars},(_,b)=>{let inds=a.targets.map((t,i)=>[t,i]).filter(([t])=>Math.floor(t/(4*a.beat)+1e-7)===b);return '<p><b>Bar '+(b+1)+'</b> '+inds.map(([t,i])=>{let v=r.offsets.get(i);return '<span class="'+(v===undefined?'miss':'good')+'" title="'+(v===undefined?'missed':Math.round(v*1000)+' ms')+'">'+(v===undefined?'×':'✓')+'</span>'}).join(' ')+'</p>'}).join('')+'</div></details></div>';
 
