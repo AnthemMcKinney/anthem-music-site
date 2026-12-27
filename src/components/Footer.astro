@@ -62,6 +62,7 @@ const year = new Date().getFullYear();
   <div class="footer-bottom">
     <div class="container">
       <span>© {year} Anthem Music LLC. All rights reserved.</span>
+      <a class="admin-tools" href="https://anthem-management.bakedpelican256.chatgpt.site" rel="noopener" target="_blank">Admin Tools</a>
     </div>
   </div>
 </footer>
@@ -98,6 +99,9 @@ const year = new Date().getFullYear();
   .footer-areas a { color: var(--gray-light); }
   .footer-areas a:hover { color: var(--orange); }
   .footer-bottom { border-top: 1px solid var(--navy-light); padding: 1.5rem 0; }
+  .footer-bottom > .container { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }
+  .admin-tools { color: var(--gray-light); font-size: 0.85rem; text-decoration: underline; }
+  .admin-tools:hover { color: var(--orange); }
   .footer-bottom span { color: var(--gray-light); font-size: 0.85rem; }
 
   @media (max-width: 860px) {
