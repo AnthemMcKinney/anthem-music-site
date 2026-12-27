@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import ServiceRequest from '../components/ServiceRequest.astro';
 ---
 <Base path="/meet-with-dan" title="Meet with Dan | Anthem Music McKinney" description="Book a free 30-minute meeting with Dan Brady at Anthem Music in downtown McKinney.">
   <section class="page-hero">
@@ -16,7 +17,8 @@ import Base from '../layouts/Base.astro';
       <div id="mms-meeting">
         <script is:inline src="https://app.mymusicstaff.com/Widget/v4/Widget.ashx?settings=eyJTY2hvb2xJRCI6InNjaF9Qc3RKNCIsIldlYnNpdGVJRCI6Indic190SnJKRyIsIldlYnNpdGVCbG9ja0lEIjoid2JiX3piRERXSncifQ=="></script>
       </div>
-      <p class="center widget-help">No time that works? Call or text Dan at <a href="tel:+14695009863">(469) 500-9863</a> or <a href="mailto:danbrady@anthemmusic.net">send an email</a>.</p>
+      <ServiceRequest kind="Admin meeting" />
+      <p class="center widget-help">Prefer to reach us directly? Call or text Dan at <a href="tel:+14695009863">(469) 500-9863</a> or <a href="mailto:danbrady@anthemmusic.net">send an email</a>.</p>
       <p class="center widget-help">Looking for a new student consultation or another service? <a href="/get-started">See all booking options.</a></p>
     </div>
   </section>
