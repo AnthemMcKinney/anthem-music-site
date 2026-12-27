@@ -6,7 +6,7 @@ const accessKey = 'fa609d8f-6ea8-4c09-82bb-103ccc0baa08';
 const subject = tuning ? 'New Piano Tuning request - Anthem Music' : 'New Admin Meeting request - Anthem Music';
 ---
 <div class="request-card">
-  <h2>{tuning ? 'Request a piano tuning' : 'Request another meeting time'}</h2>
+  <h2>{tuning ? 'Request a piano tuning' : 'Request a meeting'}</h2>
   <p>Tell us how to reach you and when you are available. We'll confirm the arrangements separately; this request does not reserve an appointment.</p>
   <form class="anthem-request" data-endpoint={endpoint} data-key={accessKey} data-subject={subject} data-kind={kind}>
     <div class="hidden-trap" aria-hidden="true"><label>Leave blank<input name="botcheck" type="checkbox" tabindex="-1" autocomplete="off" /></label></div>
@@ -18,7 +18,7 @@ const subject = tuning ? 'New Piano Tuning request - Anthem Music' : 'New Admin 
       {tuning && <label>Piano type<select name="Piano type"><option>Not sure</option><option>Upright / console</option><option>Grand / baby grand</option><option>Other acoustic piano</option></select></label>}
       {tuning && <label>Last tuned<select name="Last tuned"><option>Not sure</option><option>Within the last year</option><option>1–2 years ago</option><option>Over 2 years ago</option></select></label>}
       <label class="wide">Preferred days and times *<input name="Preferred time" placeholder="e.g. Tuesday morning, flexible" maxlength="300" required /></label>
-      <label class="wide">{tuning ? 'Anything else we should know?' : 'What would you like to discuss?'}<textarea name="Request details" rows="4" maxlength="2000" placeholder={tuning ? 'Optional: piano condition or service question' : 'Briefly describe your request'} required={!tuning}></textarea></label>
+      <label class="wide">{tuning ? 'Anything else we should know?' : 'Who would you like to meet with, and what would you like to discuss?'}<textarea name="Request details" rows="4" maxlength="2000" placeholder={tuning ? 'Optional: piano condition or service question' : 'e.g. Alex — discuss lesson progress, or no preference'} required={!tuning}></textarea></label>
     </div>
     <p class="fine">Your information is sent to Anthem Music to respond to your request. Please do not include payment information or sensitive personal details.</p>
     <button type="submit" class="request-btn">Send request</button>
