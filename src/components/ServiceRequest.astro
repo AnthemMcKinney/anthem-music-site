@@ -8,7 +8,8 @@ const subject = tuning ? 'New Piano Tuning request - Anthem Music' : 'New Admin 
 <div class="request-card">
   <h2>{tuning ? 'Request a piano tuning' : 'Request a meeting'}</h2>
   <p>Tell us how to reach you and when you are available. We'll confirm the arrangements separately; this request does not reserve an appointment.</p>
-  <form class="anthem-request" data-endpoint={endpoint} data-key={accessKey} data-subject={subject} data-kind={kind}>
+  <form class="anthem-request" method="post" action={endpoint} hidden data-endpoint={endpoint} data-key={accessKey} data-subject={subject} data-kind={kind}>
+    <fieldset disabled class="request-fields">
     <div class="hidden-trap" aria-hidden="true"><label>Leave blank<input name="botcheck" type="checkbox" tabindex="-1" autocomplete="off" /></label></div>
     <div class="request-grid">
       <label>Name *<input name="Name" autocomplete="name" maxlength="200" required /></label>
@@ -22,10 +23,11 @@ const subject = tuning ? 'New Piano Tuning request - Anthem Music' : 'New Admin 
     </div>
     <p class="fine">Your information is sent to Anthem Music to respond to your request. Please do not include payment information or sensitive personal details.</p>
     <button type="submit" class="request-btn">Send request</button>
+    </fieldset>
     <p class="error" role="alert" hidden></p>
   </form>
   <div class="receipt" role="status" hidden><strong>Request sent!</strong><p>Thank you. We'll be in touch to confirm availability. No appointment has been reserved yet.</p></div>
-  <noscript><p>To request an appointment, call or text <a href="tel:+14695009863">(469) 500-9863</a>.</p></noscript>
+  <p class="request-fallback">If the request form is unavailable, call or text <a href="tel:+14695009863">(469) 500-9863</a>.</p>
 </div>
 <script>
   for (const form of document.querySelectorAll<HTMLFormElement>('.anthem-request')) {
@@ -54,11 +56,16 @@ const subject = tuning ? 'New Piano Tuning request - Anthem Music' : 'New Admin 
         button.disabled = false; button.textContent = 'Send request';
       }
     });
+    form.querySelector<HTMLFieldSetElement>('fieldset')!.disabled = false;
+    form.hidden = false;
+    const fallback = form.parentElement!.querySelector<HTMLElement>('.request-fallback');
+    if (fallback) fallback.hidden = true;
   }
 </script>
 <style>
   .request-card{max-width:760px;margin:1.5rem auto;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:clamp(1.2rem,4vw,1.8rem)}
   h2{color:var(--navy);font-size:1.45rem;margin:0 0 .5rem} p{color:var(--gray);margin-bottom:1rem}
+  .request-fields{border:0;padding:0;margin:0;min-width:0}
   .request-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
   label{display:flex;flex-direction:column;gap:.35rem;color:var(--navy);font-size:.95rem;font-weight:600}.wide{grid-column:1/-1}
   input,select,textarea{font:inherit;font-weight:400;color:var(--navy);background:var(--white);border:1px solid var(--line);border-radius:8px;padding:.7rem;width:100%}
