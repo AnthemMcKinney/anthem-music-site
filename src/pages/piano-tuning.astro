@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import ServiceRequest from '../components/ServiceRequest.astro';
+---
+<Base path="/piano-tuning" title="Request Piano Tuning | Anthem Music McKinney" description="Request piano tuning in the McKinney area. Tell us about your piano and preferred timing so we can confirm availability.">
+  <section class="page-hero" style="background:var(--cream-soft);padding:clamp(2.5rem,5vw,4rem) 0 2rem;">
+    <div class="container"><span class="eyebrow" style="justify-content:center;">Piano Tuning</span><h1 class="center">Let's get your piano sounding its best.</h1><p class="lead mx-auto center">Request a tuning for your acoustic piano in the McKinney area. We'll check availability and discuss the service before confirming your appointment.</p></div>
+  </section>
+  <section class="section" style="padding-top:1rem;"><div class="container"><ServiceRequest kind="Piano tuning" /><p class="center">Questions? Call or text <a href="tel:+14695009863">(469) 500-9863</a> or <a href="/get-started">see all booking options</a>.</p></div></section>
+</Base>
