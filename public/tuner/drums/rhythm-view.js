@@ -1,6 +1,5 @@
-import {rhythms,rhythmEvents} from './rhythm-data.js?v=1';
-import {scoreHits} from './curriculum.js?v=14';
-import {matchOnset,markState} from './feedback.js';
+import {rhythms,rhythmEvents,rhythmTolerance,rhythmScore} from './rhythm-data.js?v=2';
+import {markState} from './feedback.js';
 import {RATE,mix} from './audio.js?v=14';
 
 // The rhythm page is deliberately independent from drum objective progress.
@@ -35,13 +34,13 @@ export function initRhythmTrainer(mount){
  <div class="rt-status"><div class="rt-state"><div class="rt-count" hidden><span>1</span></div><span class="rt-status-text" role="status">Ready</span></div><span class="rt-extra" hidden>Extra: 0</span></div>
  <progress class="rt-progress" value="0" max="16" aria-label="Test progress"></progress>
  <div class="rt-score" aria-label="Rhythm notation"></div><button class="rt-tap" disabled>Tap the rhythm / Space</button>
- <div class="rt-pages"><button class="rt-prev">Previous 4</button><span class="rt-page">Bars 1–4</span><button class="rt-next">Next 4</button></div>
+ <div class="rt-pages" hidden><button class="rt-prev">Previous 4</button><span class="rt-page">Bars 1–4</span><button class="rt-next">Next 4</button></div>
  <p class="rt-legend">Test mode: <span class="rt-good-label">●</span> on time · <span class="rt-bad-label">●</span> missed/off time · extra taps lower your score.</p>
  <div class="rt-result" hidden aria-live="polite"></div>
- <details><summary>How scores work</summary><p>Listen first if you need an example. In the test, a four-beat count-in leads to the metronome alone. Tap or press Space for each note; don't tap during rests. A hit inside the timing window counts, and missed notes or extra taps reduce the score. The test ends after four measures (bars 1–4). Listen / Practice plays all 16 measures. Use the timing review to see how early or late you were. The score measures timing, not which hand you use.</p></details>`;
+ <details><summary>How scores work</summary><p>Listen first if you need an example. In the test, a four-beat count-in leads to the metronome alone. Tap or press Space for each note; don't tap during rests. A hit inside the timing window counts, and missed notes or extra taps reduce the score. The same four-beat rhythm repeats in all four measures. Both practice and testing stop after four measures. The timing window is approximately ±120 ms; a near but off-time tap is not counted twice. Taps on rests and extra taps reduce the score. Use the timing review to see how early or late you were. The score measures timing, not which hand you use.</p></details>`;
  mount.append(panel);
  const $=s=>panel.querySelector(s),chooser=$('.rt-chooser'),picker=$('.rt-patterns'),score=$('.rt-score'),result=$('.rt-result'),tap=$('.rt-tap'),count=$('.rt-count');
- const TEST_BARS=4,PRACTICE_BARS=16;
+ const TEST_BARS=4,PRACTICE_BARS=4;
  let exercise=rhythms[0],events=rhythmEvents(exercise),page=0,session=null,audio=null,node=null,raf=0,serial=0,review=null,active=false;
  const ink='#172940';
  function measureSVG(ex,exEvents,bar,preview=false){
@@ -66,7 +65,7 @@ export function initRhythmTrainer(mount){
    }
    return svg+'</svg>';
  }
- function lastPage(){return review?.done?0:3}
+ function lastPage(){return 0}
  function notation(p){const start=p*4;score.innerHTML=Array.from({length:4},(_,row)=>measureSVG(exercise,events,start+row)).join('');
   $('.rt-page').textContent='Bars '+(start+1)+'–'+(start+4);
   $('.rt-prev').disabled=p===0||!!session;$('.rt-next').disabled=p===lastPage()||!!session;
@@ -112,7 +111,7 @@ export function initRhythmTrainer(mount){
    const buffer=audio.createBuffer(1,data.length,RATE);const out=buffer.getChannelData(0);for(let i=0;i<data.length;i++)out[i]=Math.tanh(data[i]*.88);
    node=audio.createBufferSource();node.buffer=buffer;node.connect(audio.destination);
    const notes=events.filter(e=>!e.rest&&e.bar<bars),targets=notes.map(e=>e.time*beat),targetIndex=new Map(notes.map((e,i)=>[e.time,i]));
-   const playAt=audio.currentTime+.1,tolerance=Math.min(.08,beat*.1);
+   const playAt=audio.currentTime+.1,tolerance=rhythmTolerance(beat);
    session={mode,bars,beat,countin,duration,total,playAt,targets,targetIndex,marks:new Map(),hits:[],extra:0,tolerance};
    tap.disabled=mode!=='test';if(mode==='test')tap.focus({preventScroll:true});node.onended=()=>{if(token===serial)finish()};node.start(playAt);raf=requestAnimationFrame(frame);
   }catch(e){if(token===serial){release();$('.rt-status-text').textContent='Audio unavailable. Try again in Safari or Chrome.'}}
@@ -127,16 +126,16 @@ export function initRhythmTrainer(mount){
  function hit(){
   const a=session;if(!a||a.mode!=='test'||!audio||audio.state!=='running')return;
   const t=audio.currentTime-a.playAt-a.countin;
-  if(t>=a.duration||t<0&&(a.targets[0]===undefined||Math.abs(t-a.targets[0])>a.tolerance))return;
-  a.hits.push(t);if(matchOnset(a.targets,a.marks,t,a.tolerance)<0){a.extra++;$('.rt-extra').textContent='Extra: '+a.extra}
+  if(t>=a.duration||t<0&&(a.targets[0]===undefined||Math.abs(t-a.targets[0])>Math.min(.19,a.beat*.24)))return;
+  a.hits.push(t);const current=rhythmScore(a.targets,a.hits,a.beat);a.marks=current.offsets;a.extra=current.extra;$('.rt-extra').textContent='Extra: '+a.extra;
   applyMarks(a);tap.classList.add('rt-pressed');setTimeout(()=>tap.classList.remove('rt-pressed'),80);
  }
  function finish(){
   const a=session;if(!a)return;
   if(a.mode==='demo'){release();$('.rt-status-text').textContent='Listen complete';$('.rt-progress').value=a.bars*4;return}
-  const r=scoreHits(a.targets,a.hits,a.tolerance);a.done=true;a.marks=r.offsets;review=a;release();$('.rt-progress').value=a.bars*4;$('.rt-status-text').textContent='Test complete';$('.rt-extra').hidden=false;$('.rt-extra').textContent='Extra: '+r.extra;
-  const avg=r.matched?Math.round([...r.offsets.values()].reduce((sum,x)=>sum+Math.abs(x),0)*1000/r.matched):null;
-  result.innerHTML='<h2>Test complete</h2><strong class="rt-score-number">'+r.score+'%</strong><p>'+r.matched+' of '+a.targets.length+' notes on time · '+r.missed+' missed · '+r.extra+' extra</p><p>'+r.onTime+' centered · '+r.early+' early · '+r.late+' late'+(avg===null?'':' · Average timing error '+avg+' ms')+'</p><div class="rt-result-actions"><button class="rt-retry">Start over</button><button class="rt-review-btn">Review all four bars</button></div><details><summary>Timing by measure</summary><div class="rt-review">'+Array.from({length:a.bars},(_,b)=>'<p><b>Bar '+(b+1)+'</b>'+a.targets.map((t,i)=>({t,i})).filter(x=>Math.floor(x.t/(4*a.beat)+1e-7)===b).map(({i})=>{const v=r.offsets.get(i);return v===undefined?'<span class="rt-bad">miss</span>':'<span>'+Math.round(v*1000)+' ms</span>'}).join(' ')+'</p>').join('')+'</div></details>';
+  const r=rhythmScore(a.targets,a.hits,a.beat);a.done=true;a.marks=r.offsets;review=a;release();$('.rt-progress').value=a.bars*4;$('.rt-status-text').textContent='Test complete';$('.rt-extra').hidden=false;$('.rt-extra').textContent='Extra: '+r.extra;
+  const avg=r.assigned.size?Math.round([...r.assigned.values()].reduce((sum,x)=>sum+Math.abs(x),0)*1000/r.assigned.size):null;
+  result.innerHTML='<h2>Test complete</h2><strong class="rt-score-number">'+r.score+'%</strong><p>'+r.matched+' of '+a.targets.length+' notes on time · '+r.offTime+' off time · '+r.missed+' missed · '+r.extra+' extra</p><p>'+r.onTime+' centered · '+r.early+' early · '+r.late+' late'+(avg===null?'':' · Average timing error '+avg+' ms')+'</p><div class="rt-result-actions"><button class="rt-retry">Start over</button><button class="rt-review-btn">Review all four bars</button></div><details><summary>Timing by measure</summary><div class="rt-review">'+Array.from({length:a.bars},(_,b)=>'<p><b>Bar '+(b+1)+'</b>'+a.targets.map((t,i)=>({t,i})).filter(x=>Math.floor(x.t/(4*a.beat)+1e-7)===b).map(({i})=>{const v=r.assigned.get(i);return v===undefined?'<span class="rt-bad">miss</span>':'<span'+(r.offsets.has(i)?'':' class="rt-bad"')+'>'+Math.round(v*1000)+' ms</span>'}).join(' ')+'</p>').join('')+'</div></details>';
   result.hidden=false;$('.rt-retry').onclick=()=>start('test');$('.rt-review-btn').onclick=()=>{page=0;notation(0);score.scrollIntoView({block:'nearest'})};notation(page);result.scrollIntoView({block:'nearest'});
  }
  picker.innerHTML=rhythms.map(r=>'<button data-exercise="'+r.id+'" aria-label="Exercise '+r.id+' · '+r.title+'" aria-pressed="false"><strong>'+String(r.id).padStart(2,'0')+' · '+r.title+'</strong>'+measureSVG(r,rhythmEvents(r),0,true)+'<small>'+r.bpm+' BPM</small></button>').join('');
