@@ -14,7 +14,7 @@ const plans=[
  ['Quarter rest with eighths','Keep the pulse through the gap.',75,'EE R Q EE'],
  ['Quarter-rest review','Two quarters, one rest, two eighths.',80,'Q Q R EE'],
  ['First eighth rest','Tap on one, rest on its &, then play quarters.',70,'EX Q Q Q'],
- ['Offbeat eighth note','Rest on beat one; tap on its &.',70,'XE Q Q Q'],
+ ['Offbeat eighth note','Rest for the first half of beat one; tap on its &.',70,'XE Q Q Q'],
  ['Eighth-rest pairs','Tap on one and the & of two.',70,'EX XE Q Q'],
  ['Common strumming rhythm','Tap 1, 2, the & of 2, the & of 3, 4, the & of 4. The same down–down-up–up–down-up rhythm.',75,'Q EE XE EE'],
  ['Mixed rests','Quarter, quarter rest, offbeat eighth, eighth pair.',75,'Q R XE EE'],
@@ -38,16 +38,25 @@ export const rhythmTolerance=beat=>Math.min(.12,beat*.16);
 // so taps on the rest subdivision cannot be credited to a neighboring note.
 export function rhythmScore(targets,hits,beat){
  const tolerance=rhythmTolerance(beat),assignWindow=Math.min(.19,beat*.24),assigned=new Map(),offsets=new Map();let extra=0;
- for(const hit of hits){
-  let best=-1,dist=assignWindow+1e-9;
-  for(let i=0;i<targets.length;i++){
-   const delta=Math.abs(hit-targets[i]);
-   if(!assigned.has(i)&&delta<=assignWindow&&delta<dist){dist=delta;best=i;}
+ // Match the closest valid hit first, then classify nearby off-time hits.
+ // A poorly timed hit must not steal a note from a subsequent accurate hit.
+ const used=new Set();
+ for(const window of [tolerance,assignWindow]){
+  const candidates=[];
+  for(let i=0;i<targets.length;i++)if(!assigned.has(i)){
+   for(let h=0;h<hits.length;h++)if(!used.has(h)){
+    const delta=hits[h]-targets[i],error=Math.abs(delta);
+    if(error<=window)candidates.push({i,h,delta,error});
+   }
   }
-  if(best<0){extra++;continue}
-  const delta=hit-targets[best];assigned.set(best,delta);
-  if(Math.abs(delta)<=tolerance)offsets.set(best,delta);
+  candidates.sort((a,b)=>a.error-b.error||a.i-b.i||a.h-b.h);
+  for(const {i,h,delta} of candidates){
+   if(assigned.has(i)||used.has(h))continue;
+   assigned.set(i,delta);used.add(h);
+   if(Math.abs(delta)<=tolerance)offsets.set(i,delta);
+  }
  }
+ extra=hits.length-used.size;
  const matched=offsets.size,offTime=assigned.size-matched,missed=targets.length-assigned.size;
  const early=[...offsets.values()].filter(x=>x<-.025).length,late=[...offsets.values()].filter(x=>x>.025).length;
  return {score:targets.length?Math.floor(100*matched/(targets.length+extra)):0,matched,offTime,missed,extra,early,late,onTime:matched-early-late,offsets,assigned};
