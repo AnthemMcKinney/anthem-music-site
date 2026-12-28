@@ -1,4 +1,4 @@
-import {rhythms,rhythmEvents,rhythmTolerance,rhythmScore} from './rhythm-data.js?v=2';
+import {rhythms,rhythmEvents,rhythmTolerance,rhythmScore} from './rhythm-data.js?v=3';
 import {markState} from './feedback.js';
 import {RATE,mix} from './audio.js?v=14';
 
