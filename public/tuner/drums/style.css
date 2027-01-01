@@ -58,10 +58,11 @@ button,.objectives button,.intro,.exercise-picker button,.trainer,.guide,.thresh
 :host-context(html[data-theme^=dark]) .rhythm-good{color:#73db93}
 :host-context(html[data-theme^=dark]) :is(.rhythm-bad,#extra-count){color:#ff8e97}
 
-/* Rhythm Trainer shares the existing objective navigation without crowding phone widths. */
-#objective-tabs{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.3fr)}
-#rhythm-tab{white-space:normal;line-height:1.15}
-@media(max-width:620px){#objective-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}#rhythm-tab{grid-column:1/-1;min-height:42px;font-size:13px}}
+/* Four curriculum objectives, then one independent rhythm tool at all widths. */
+#objective-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+#rhythm-tab{grid-column:1/-1;min-height:42px;white-space:normal;line-height:1.15;background:var(--panel);color:var(--ink);border:1px solid var(--theme-border-strong,var(--border));font-weight:750}
+#rhythm-tab[aria-pressed=true]{background:var(--nav);color:white;box-shadow:inset 0 -3px var(--accent)}
+@media(max-width:620px){#rhythm-tab{font-size:13px}}
 
 /* Application is the final integration exercise; keep internal drill IDs unchanged. */
 .exercise-picker button.application-drill{border:1px solid var(--accent);background:var(--soft);box-shadow:inset 3px 0 var(--accent)}
