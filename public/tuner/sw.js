@@ -6,7 +6,7 @@ FILES.push("./samples/real/piano-C3-v6.mp3","./samples/real/piano-C3-v12.mp3",".
 FILES.push('./tuner/confirmation.js');
 FILES.push('./tuner/module-swipe.js','./shared-header.css','./compact-review.css','./tuner-stacked.css','./note-name.css','./tuner/note-name.js');
 FILES.push('./chords-parity-review.css','./tuner/objective-practice-support.js');
-FILES.push('./drums/bravura.css','./drums/rhythm-view.js','./drums/rhythm-data.js','./drums/view.js','./drums/audio.js','./drums/curriculum.js','./drums/feedback.js','./drums/sample-data.js','./drums/style.css');
+FILES.push('./drums/rest-glyphs.js','./drums/bravura.css','./drums/rhythm-view.js','./drums/rhythm-data.js','./drums/view.js','./drums/audio.js','./drums/curriculum.js','./drums/feedback.js','./drums/sample-data.js','./drums/style.css');
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>(key.startsWith('anthem-tuner-')||key.startsWith('anthem-music-'))&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 // Module requests may send an Origin header while precache requests do not.
