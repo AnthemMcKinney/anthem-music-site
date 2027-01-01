@@ -1,7 +1,8 @@
 import {objectives,eventsFor,scoreHits,defaultTempo} from './curriculum.js?v=14';
 import {RATE,mix,wave} from './audio.js?v=14';
+import {engravedRest} from './rest-glyphs.js?v=1';
 import {matchOnset,markState} from './feedback.js';
-import {initRhythmTrainer} from './rhythm-view.js?v=10';
+import {initRhythmTrainer} from './rhythm-view.js?v=11';
 export async function initDrumsView(host){
  const root=host.attachShadow({mode:"open"});
  const style=document.createElement("link");style.rel="stylesheet";style.href=new URL("./style.css?v=19",import.meta.url);
@@ -61,7 +62,7 @@ function drumHead(kind,x,y){
  return '<text x="'+x+'" y="'+y+'" font-size="32" font-family="AnthemBravura" text-anchor="middle" fill="'+color+'">&#xE0A4;</text>';
 }
 function drumKey(){
- const items=[['kick','Bass drum','(Kick)'],['snare','Snare',''],['tom','Tom 1',''],['tom2','Tom 2',''],['tom3','Floor tom','(Tom 3/4)'],['crash','Crash',''],['ride','Ride',''],['hat','Hi-hat',''],['openHat','Hi-hat open',''],['pedal','Hi-hat with foot','']];
+ const items=[['kick','Bass drum','(Kick)'],['snare','Snare',''],['tom','Tom 1',''],['tom2','Tom 2',''],['tom3','Floor tom','(Tom 3/4)'],['crash','Crash',''],['ride','Ride',''],['hat','Hi-hat',''],['openHat','Hi-hat open',''],['pedal','Hi-hat','with foot']];
  const W=880,start=72,step=85;
  const staff='<svg viewBox="0 0 '+W+' 130" role="img" aria-label="Percussion staff key: bass drum, snare, tom one, tom two, floor tom, crash, ride, hi-hat, open hi-hat and hi-hat with foot"><g fill="none" stroke="#172940" stroke-width="1">'+[42,50,58,66,74].map(y=>'<path d="M12 '+y+' H868"/>').join('')+'</g><g fill="#172940"><rect x="20" y="47" width="4" height="22"/><rect x="28" y="47" width="4" height="22"/></g>'+items.map(([kind,label,sub],i)=>{const x=start+i*step,y=STAFF_Y[kind],pedal=kind==='pedal',stemX=x+4;return drumHead(kind,x,y)+'<path d="M'+stemX+' '+y+' V'+(y-28)+'" stroke="#172940" stroke-width="1.3"/><text x="'+x+'" y="101" text-anchor="middle" font-size="11.5" font-weight="650" fill="#172940">'+label+(sub?'<tspan x="'+x+'" dy="15">'+sub+'</tspan>':'')+'</text>'}).join('')+'</svg>';
  return '<div class="drum-key-staff" tabindex="0" aria-label="Scroll the percussion notation key if needed">'+staff+'</div><p class="legend">Hi-hat and hi-hat open are stick hits; the circle marks open. Hi-hat with foot means press the pedal to make the sound.</p>';
@@ -91,7 +92,7 @@ function drawPage(page,events,sub,total){
  const handText=e.hands==='R+L'?'<tspan fill="#ba2332">R</tspan><tspan fill="#64748b">+</tspan><tspan fill="#1559bc">L</tspan>':'<tspan fill="'+(e.hands==='R'?'#ba2332':'#1559bc')+'">'+e.hands+'</tspan>';
  out+='<g class="note-slot" data-index="'+(bar*n+i)+'"><rect class="note-bg" x="'+(x-dx/2+1)+'" y="'+(sub===3?-10:4)+'" width="'+Math.max(4,dx-2)+'" height="'+(sub===3?107:93)+'" rx="2"/><text x="'+x+'" y="'+(sub===3?2:16)+'" text-anchor="middle" font-size="'+(n===16?13:14)+'" font-weight="750">'+handText+'</text>';
  if(e.accent)out+='<text x="'+x+'" y="25" text-anchor="middle" font-size="10"> &gt; </text>';
- if(!e.hits.length){if(!e.hold){out+='<text x="'+x+'" y="58" text-anchor="middle" font-family="AnthemBravura" font-size="32" fill="#172940">'+(sub===4?'&#xE4E7;':'&#xE4E6;')+'</text>'}}
+ if(!e.hits.length){if(!e.hold){out+=engravedRest(sub===4?'sixteenth':sub===1?'quarter':'eighth',x,58)}}
  else{
  e.hits.forEach(hit=>{const y=yy[hit];out+=drumHead(hit,x,y)});
  out+='<path d="M'+(x+4)+' '+Math.max(...ys)+' V'+stem+'" stroke="#172940" stroke-width="1.35"/>';
