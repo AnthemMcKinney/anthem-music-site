@@ -56,9 +56,9 @@ const STAFF_Y={crash:34,hat:38,ride:42,tom:46,tom2:50,snare:54,tom3:62,kick:70,p
 function drumHead(kind,x,y){
  const color='#172940';
  if(['hat','ride','crash','pedal'].includes(kind)){
-  return (kind==='crash'?'<path d="M'+(x-9)+' '+y+' H'+(x+9)+'" stroke="'+color+'" stroke-width="1"/>':'')+'<path d="M'+(x-4)+' '+(y-4)+' l8 8 m-8 0 l8 -8" stroke="'+color+'" stroke-width="1.8"/>';
+  return (kind==='crash'?'<path d="M'+(x-9)+' '+y+' H'+(x+9)+'" stroke="'+color+'" stroke-width="1"/>':'')+'<text x="'+x+'" y="'+y+'" font-size="32" font-family="AnthemBravura" text-anchor="middle" fill="'+color+'">&#xE0A9;</text>';
  }
- return '<ellipse cx="'+x+'" cy="'+y+'" rx="4.8" ry="3.5" transform="rotate(-17 '+x+' '+y+')" fill="'+color+'"/>';
+ return '<text x="'+x+'" y="'+y+'" font-size="32" font-family="AnthemBravura" text-anchor="middle" fill="'+color+'">&#xE0A4;</text>';
 }
 function drumKey(){
  const items=[['kick','Kick'],['snare','Snare'],['tom','Tom 1'],['tom2','Tom 2'],['tom3','Tom 3'],['hat','Hi-hat'],['ride','Ride'],['crash','Crash'],['pedal','Hi-hat pedal']];
