@@ -62,3 +62,17 @@ button,.objectives button,.intro,.exercise-picker button,.trainer,.guide,.thresh
 #objective-tabs{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.3fr)}
 #rhythm-tab{white-space:normal;line-height:1.15}
 @media(max-width:620px){#objective-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}#rhythm-tab{grid-column:1/-1;min-height:42px;font-size:13px}}
+
+/* Application is the final integration exercise; keep internal drill IDs unchanged. */
+.exercise-picker button.application-drill{border:1px solid var(--accent);background:var(--soft);box-shadow:inset 3px 0 var(--accent)}
+.exercise-picker button.application-drill span{font-weight:800;font-style:italic}
+.exercise-picker button.application-drill strong{font-style:italic}
+.exercise-picker button.application-drill[aria-pressed=true]{background:var(--nav);color:white;box-shadow:inset 0 -3px var(--accent)}
+.drum-key{border:1px solid var(--border);border-radius:8px;padding:8px 10px;margin:8px 0;background:var(--soft)}
+.drum-key summary{font-weight:750;color:var(--ink);cursor:pointer;font-size:13px}
+.drum-key h3{font-size:12px;margin:7px 0 3px;color:var(--ink)}
+.drum-key-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.drum-key figure{margin:0;min-width:0;text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:4px}
+.drum-key svg{width:100%;max-width:88px;height:auto;display:block;margin:auto;background:white;border-radius:3px}
+.drum-key figcaption{font-size:11px;font-weight:700;color:var(--ink);line-height:1.25}
+@media(max-width:620px){.drum-key-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
