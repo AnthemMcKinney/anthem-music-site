@@ -1,7 +1,7 @@
 import {objectives,eventsFor,scoreHits,defaultTempo} from './curriculum.js?v=14';
 import {RATE,mix,wave} from './audio.js?v=14';
 import {matchOnset,markState} from './feedback.js';
-import {initRhythmTrainer} from './rhythm-view.js?v=8';
+import {initRhythmTrainer} from './rhythm-view.js?v=9';
 export async function initDrumsView(host){
  const root=host.attachShadow({mode:"open"});
  const style=document.createElement("link");style.rel="stylesheet";style.href=new URL("./style.css?v=17",import.meta.url);
@@ -89,7 +89,7 @@ function drawPage(page,events,sub,total){
  const handText=e.hands==='R+L'?'<tspan fill="#ba2332">R</tspan><tspan fill="#64748b">+</tspan><tspan fill="#1559bc">L</tspan>':'<tspan fill="'+(e.hands==='R'?'#ba2332':'#1559bc')+'">'+e.hands+'</tspan>';
  out+='<g class="note-slot" data-index="'+(bar*n+i)+'"><rect class="note-bg" x="'+(x-dx/2+1)+'" y="'+(sub===3?-10:4)+'" width="'+Math.max(4,dx-2)+'" height="'+(sub===3?107:93)+'" rx="2"/><text x="'+x+'" y="'+(sub===3?2:16)+'" text-anchor="middle" font-size="'+(n===16?13:14)+'" font-weight="750">'+handText+'</text>';
  if(e.accent)out+='<text x="'+x+'" y="25" text-anchor="middle" font-size="10"> &gt; </text>';
- if(!e.hits.length){if(!e.hold){out+='<path d="M'+(x-3)+' 50 q9 6 0 9 l-4 8" stroke="#526374" stroke-width="1.9" fill="none"/><circle cx="'+(x-3)+'" cy="52" r="2" fill="#526374"/>';if(sub===4)out+='<circle cx="'+(x-5)+'" cy="59" r="1.6" fill="#526374"/>'}}
+ if(!e.hits.length){if(!e.hold){out+='<text x="'+x+'" y="58" text-anchor="middle" font-family="AnthemBravura" font-size="32" fill="#172940">'+(sub===4?'&#xE4E7;':'&#xE4E6;')+'</text>'}}
  else{
  e.hits.forEach(hit=>{const y=yy[hit];out+=drumHead(hit,x,y)});
  out+='<path d="M'+(x+4)+' '+Math.max(...ys)+' V'+stem+'" stroke="#172940" stroke-width="1.35"/>';
