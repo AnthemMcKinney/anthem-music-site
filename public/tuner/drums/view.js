@@ -61,10 +61,10 @@ function drumHead(kind,x,y){
  return '<text x="'+x+'" y="'+y+'" font-size="32" font-family="AnthemBravura" text-anchor="middle" fill="'+color+'">&#xE0A4;</text>';
 }
 function drumKey(){
- const items=[['kick','Kick'],['snare','Snare'],['tom','Tom 1'],['tom2','Tom 2'],['tom3','Tom 3'],['hat','Closed hi-hat'],['openHat','Open hi-hat'],['pedal','Foot hi-hat'],['ride','Ride'],['crash','Crash']];
+ const items=[['kick','Kick'],['snare','Snare'],['tom','Tom 1'],['tom2','Tom 2'],['tom3','Tom 3'],['hat','Closed hi-hat'],['openHat','Open hi-hat'],['pedal','Hi-hat pedal'],['ride','Ride'],['crash','Crash']];
  const W=856,start=78,step=82;
- const staff='<svg viewBox="0 0 '+W+' 108" role="img" aria-label="Percussion staff key: kick, snare, tom one, tom two, tom three, closed hi-hat, open hi-hat, foot hi-hat, ride and crash"><g fill="none" stroke="#172940" stroke-width="1">'+[42,50,58,66,74].map(y=>'<path d="M12 '+y+' H844"/>').join('')+'</g><g fill="#172940"><rect x="20" y="47" width="4" height="22"/><rect x="28" y="47" width="4" height="22"/></g>'+items.map(([kind,label],i)=>{const x=start+i*step;return drumHead(kind,x,STAFF_Y[kind])+'<text x="'+x+'" y="99" text-anchor="middle" font-size="12" font-weight="650" fill="#172940">'+label+'</text>'}).join('')+'</svg>';
- return '<div class="drum-key-staff" tabindex="0" aria-label="Scroll the percussion notation key if needed">'+staff+'</div><p class="legend">Closed and open hi-hat are stick hits; the small circle means open. Foot hi-hat means press the pedal to make the sound. Other drum charts may use slightly different conventions.</p>';
+ const staff='<svg viewBox="0 0 '+W+' 108" role="img" aria-label="Percussion staff key: kick, snare, tom one, tom two, tom three, closed hi-hat, open hi-hat, hi-hat pedal, ride and crash"><g fill="none" stroke="#172940" stroke-width="1">'+[42,50,58,66,74].map(y=>'<path d="M12 '+y+' H844"/>').join('')+'</g><g fill="#172940"><rect x="20" y="47" width="4" height="22"/><rect x="28" y="47" width="4" height="22"/></g>'+items.map(([kind,label],i)=>{const x=start+i*step;return drumHead(kind,x,STAFF_Y[kind])+'<text x="'+x+'" y="99" text-anchor="middle" font-size="12" font-weight="650" fill="#172940">'+label+'</text>'}).join('')+'</svg>';
+ return '<div class="drum-key-staff" tabindex="0" aria-label="Scroll the percussion notation key if needed">'+staff+'</div><p class="legend">Closed and open hi-hat are stick hits; the small circle means open. Hi-hat pedal means press the pedal to make the sound. Other drum charts may use slightly different conventions.</p>';
 }
 function notationLegend(d){
  const hits=new Set(eventsFor(d).flatMap(e=>e.hits));
