@@ -52,26 +52,26 @@ function render(){
  change()
 }
 // One shared percussion staff map: the exercise and reference use the same positions.
-const STAFF_Y={crash:34,hat:38,openHat:38,ride:42,tom:46,tom2:50,snare:54,tom3:62,kick:70,pedal:78};
+const STAFF_Y={crash:34,hat:42,openHat:42,ride:38,tom:46,tom2:50,snare:54,tom3:62,kick:70,pedal:78};
 function drumHead(kind,x,y){
  const color='#172940';
  if(['hat','openHat','ride','crash','pedal'].includes(kind)){
-  return (kind==='crash'?'<path d="M'+(x-9)+' '+y+' H'+(x+9)+'" stroke="'+color+'" stroke-width="1"/>':'')+'<text x="'+x+'" y="'+y+'" font-size="32" font-family="AnthemBravura" text-anchor="middle" fill="'+color+'">&#xE0A9;</text>'+(kind==='openHat'?'<circle cx="'+x+'" cy="'+(y-11)+'" r="3" stroke="'+color+'" stroke-width="1.2" fill="none"/>':'');
+  return (kind==='crash'?'<path d="M'+(x-9)+' '+y+' H'+(x+9)+'" stroke="'+color+'" stroke-width="1"/>':'')+'<text x="'+x+'" y="'+y+'" font-size="32" font-family="AnthemBravura" text-anchor="middle" fill="'+color+'">&#xE0A9;</text>'+(kind==='openHat'?'<circle cx="'+x+'" cy="'+(y-36)+'" r="3" stroke="'+color+'" stroke-width="1.2" fill="none"/>':'');
  }
  return '<text x="'+x+'" y="'+y+'" font-size="32" font-family="AnthemBravura" text-anchor="middle" fill="'+color+'">&#xE0A4;</text>';
 }
 function drumKey(){
- const items=[['kick','Kick'],['snare','Snare'],['tom','Tom 1'],['tom2','Tom 2'],['tom3','Tom 3'],['hat','Closed hi-hat'],['openHat','Open hi-hat'],['pedal','Hi-hat pedal'],['ride','Ride'],['crash','Crash']];
- const W=856,start=78,step=82;
- const staff='<svg viewBox="0 0 '+W+' 108" role="img" aria-label="Percussion staff key: kick, snare, tom one, tom two, tom three, closed hi-hat, open hi-hat, hi-hat pedal, ride and crash"><g fill="none" stroke="#172940" stroke-width="1">'+[42,50,58,66,74].map(y=>'<path d="M12 '+y+' H844"/>').join('')+'</g><g fill="#172940"><rect x="20" y="47" width="4" height="22"/><rect x="28" y="47" width="4" height="22"/></g>'+items.map(([kind,label],i)=>{const x=start+i*step;return drumHead(kind,x,STAFF_Y[kind])+'<text x="'+x+'" y="99" text-anchor="middle" font-size="12" font-weight="650" fill="#172940">'+label+'</text>'}).join('')+'</svg>';
- return '<div class="drum-key-staff" tabindex="0" aria-label="Scroll the percussion notation key if needed">'+staff+'</div><p class="legend">Closed and open hi-hat are stick hits; the small circle means open. Hi-hat pedal means press the pedal to make the sound. Other drum charts may use slightly different conventions.</p>';
+ const items=[['kick','Bass drum','(Kick)'],['snare','Snare',''],['tom','Tom 1',''],['tom2','Tom 2',''],['tom3','Floor tom','(Tom 3/4)'],['crash','Crash',''],['ride','Ride',''],['hat','Hi-hat',''],['openHat','Hi-hat open',''],['pedal','Hi-hat with foot','']];
+ const W=880,start=72,step=85;
+ const staff='<svg viewBox="0 0 '+W+' 130" role="img" aria-label="Percussion staff key: bass drum, snare, tom one, tom two, floor tom, crash, ride, hi-hat, open hi-hat and hi-hat with foot"><g fill="none" stroke="#172940" stroke-width="1">'+[42,50,58,66,74].map(y=>'<path d="M12 '+y+' H868"/>').join('')+'</g><g fill="#172940"><rect x="20" y="47" width="4" height="22"/><rect x="28" y="47" width="4" height="22"/></g>'+items.map(([kind,label,sub],i)=>{const x=start+i*step,y=STAFF_Y[kind],pedal=kind==='pedal',stemX=x+4;return drumHead(kind,x,y)+'<path d="M'+stemX+' '+y+' V'+(y-28)+'" stroke="#172940" stroke-width="1.3"/><text x="'+x+'" y="101" text-anchor="middle" font-size="11.5" font-weight="650" fill="#172940">'+label+(sub?'<tspan x="'+x+'" dy="15">'+sub+'</tspan>':'')+'</text>'}).join('')+'</svg>';
+ return '<div class="drum-key-staff" tabindex="0" aria-label="Scroll the percussion notation key if needed">'+staff+'</div><p class="legend">Hi-hat and hi-hat open are stick hits; the circle marks open. Hi-hat with foot means press the pedal to make the sound.</p>';
 }
 function notationLegend(d){
  const hits=new Set(eventsFor(d).flatMap(e=>e.hits));
  let items=['<span class="rh">R = right</span>','<span class="lh">L = left</span>'];
  if(hits.has('snare'))items.push('snare = third space');
  if(hits.has('kick'))items.push('kick = first space');
- if(hits.has('hat'))items.push('× = closed hi-hat');
+ if(hits.has('hat'))items.push('× = hi-hat (closed)');
  if(hits.has('tom'))items.push('Tom 1 = fourth space');
  if(d.accents?.length)items.push('&gt; = accent');
  return items.join(' · ')+'<span class="test-legend"><strong>Test mode:</strong> <span class="test-legend-key"><span class="rhythm-good">●</span> on time</span> <span class="test-legend-key"><span class="rhythm-bad">●</span> missed/off time</span></span>';
