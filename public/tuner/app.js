@@ -295,7 +295,7 @@ let drumsController=null,drumsLoading=null;
 function loadDrumsView(){
  if(drumsController||drumsLoading)return;
  const mount=document.createElement('div');drumsView.replaceChildren(mount);
- drumsLoading=import('./drums/view.js?v=26').then(({initDrumsView})=>initDrumsView(mount)).then(controller=>{
+ drumsLoading=import('./drums/view.js?v=27').then(({initDrumsView})=>initDrumsView(mount)).then(controller=>{
   drumsController=controller;controller.show(!drumsView.hidden);
  }).catch(()=>{
   drumsView.innerHTML='<p role="alert">Drums could not load. Your other tools are still available.</p><button type="button">Try again</button>';
