@@ -13,8 +13,8 @@ export function initRhythmTrainer(mount){
  .rt-meta,.rt-status{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;margin:8px 0}
  .rt-controls,.rt-pages,.rt-result-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:9px 0}.rt button{min-height:42px;padding:6px;font-size:13px}
  .rt-start,.rt-retry{background:var(--accent-deep);color:var(--theme-on-accent,white);border-color:var(--accent-deep)}.rt-demo{background:var(--nav);color:white;border-color:var(--nav)}
- .rt-stop{background:var(--panel)}.rt-score{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:4px;border:1px solid var(--border);border-radius:8px;background:var(--panel);max-width:1040px;margin-inline:auto}
- .rt-score svg{display:block;width:100%;height:auto;background:white;border-radius:4px;min-width:0}
+ .rt-stop{background:var(--panel)}.rt-score{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:4px;border:1px solid var(--border);border-radius:8px;background:var(--panel);max-width:780px;margin-inline:auto}
+ .rt-score svg{display:block;width:100%;height:auto;background:white;border-radius:4px;min-width:0;max-width:184px;justify-self:center}
  .rt-note .rt-mark{fill:transparent}.rt-note.rt-current .rt-mark{fill:#f6c54499}.rt-note .rt-dot{fill:transparent}.rt-note.rt-good .rt-dot{fill:#168b49}.rt-note.rt-miss .rt-dot{fill:#c72e3a}
  .rt-tap{background:var(--nav);color:white;display:block;width:100%;min-height:65px!important;font-size:20px!important;margin:9px 0;touch-action:manipulation;user-select:none;-webkit-user-select:none}.rt-tap.rt-pressed{background:var(--accent-deep)}.rt-tap:disabled{opacity:.5}
  .rt-count{--rt-remaining:360deg;display:grid;place-items:center;width:35px;height:35px;flex:0 0 35px;font-weight:850;border-radius:50%;background:conic-gradient(var(--accent) 0deg var(--rt-remaining),var(--panel) var(--rt-remaining) 360deg);position:relative}.rt-count::before{content:'';position:absolute;inset:4px;background:var(--surface);border-radius:50%}.rt-count span{position:relative}
@@ -50,7 +50,7 @@ export function initRhythmTrainer(mount){
  const ink='#172940';
  function measureSVG(ex,exEvents,bar,preview=false){
    // Compact previews use closer rhythmic spacing, never non-uniform scaling.
-   const W=preview?248:278,H=preview?76:104,left=48,right=W-13,dx=(right-left)/4;
+   const W=preview?248:240,H=preview?76:104,left=48,right=W-13,dx=(right-left)/4;
    let svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(preview?'Pattern preview':'Measure '+(bar+1))+'" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="'+ink+'" stroke-width="1">'+[35,43,51,59,67].map(y=>'<path d="M10 '+y+' H'+right+'"/>').join('')+'<path d="M10 35V67 M'+right+' 35V67"/></g><text x="10" y="15" fill="'+ink+'" font-size="13" font-weight="bold">'+(bar+1)+'</text><g fill="'+ink+'"><rect x="16" y="40" width="4" height="22"/><rect x="24" y="40" width="4" height="22"/><text x="34" y="48" font-size="15" font-weight="bold">4</text><text x="34" y="65" font-size="15" font-weight="bold">4</text></g>';
    for(let b=0;b<4;b++){
     const cell=ex.bars[bar][b],ev=exEvents.filter(e=>e.bar===bar&&e.beat===b);
