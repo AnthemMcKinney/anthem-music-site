@@ -1,4 +1,5 @@
 import {rhythms,rhythmEvents,rhythmTolerance,rhythmScore} from './rhythm-data.js?v=4';
+import {engravedRest} from './rest-glyphs.js?v=1';
 import {markState} from './feedback.js';
 import {RATE,mix} from './audio.js?v=14';
 import {unlockAudioContext,releasePlayback} from '../tuner/playback-session.js?v=1';
@@ -57,8 +58,7 @@ export function initRhythmTrainer(mount){
      const x=left+(b+(e.duration===1?.5:e.part*.5+.25))*dx, width=dx*e.duration,x0=x-width/2+2;
      svg+='<g class="rt-note" data-time="'+e.time+'" data-rest="'+e.rest+'" data-duration="'+e.duration+'"><rect class="rt-mark" x="'+x0+'" y="4" width="'+(width-4)+'" height="94" rx="3"/>';
      if(e.rest){
-      // SMuFL Bravura engraved quarter and eighth rests.
-      svg+='<text x="'+x+'" y="51" text-anchor="middle" font-family="AnthemBravura" font-size="32" fill="'+ink+'">'+(e.duration===1?'&#xE4E5;':'&#xE4E6;')+'</text>';
+      svg+=engravedRest(e.duration===1?'quarter':'eighth',x,51,ink);
      }else{
       svg+='<ellipse cx="'+x+'" cy="47" rx="5.8" ry="4.0" transform="rotate(-17 '+x+' 47)" fill="'+ink+'"/><path d="M'+(x+5)+' 47 V21" stroke="'+ink+'" stroke-width="1.7"/>';
       if(e.duration===.5){if(cell==='EE'&&e.part===0)svg+='<path d="M'+(x+5)+' 21 h'+(dx*.5)+'" stroke="'+ink+'" stroke-width="4"/>';else if(cell!=='EE')svg+='<path d="M'+(x+5)+' 21 q15 8 8 18" fill="none" stroke="'+ink+'" stroke-width="2.8"/>'}
