@@ -60,7 +60,7 @@ button,.objectives button,.intro,.exercise-picker button,.trainer,.guide,.thresh
 
 /* Four curriculum objectives, then one independent rhythm tool at all widths. */
 #objective-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
-#rhythm-tab{grid-column:1/-1;min-height:42px;white-space:normal;line-height:1.15;background:var(--panel);color:var(--ink);border:1px solid var(--theme-border-strong,var(--border));font-weight:750}
+#rhythm-tab{grid-column:1/-1;min-height:42px;white-space:normal;line-height:1.15;background:#dfcda7;color:#233248;border:1px solid #b9a272;font-weight:800;box-shadow:inset 0 -2px #b9a272}
 #rhythm-tab[aria-pressed=true]{background:var(--nav);color:white;box-shadow:inset 0 -3px var(--accent)}
 @media(max-width:620px){#rhythm-tab{font-size:13px}}
 
@@ -71,9 +71,4 @@ button,.objectives button,.intro,.exercise-picker button,.trainer,.guide,.thresh
 .exercise-picker button.application-drill[aria-pressed=true]{background:var(--nav);color:white;box-shadow:inset 0 -3px var(--accent)}
 .drum-key{border:1px solid var(--border);border-radius:8px;padding:8px 10px;margin:8px 0;background:var(--soft)}
 .drum-key summary{font-weight:750;color:var(--ink);cursor:pointer;font-size:13px}
-.drum-key h3{font-size:12px;margin:7px 0 3px;color:var(--ink)}
-.drum-key-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
-.drum-key figure{margin:0;min-width:0;text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:4px}
-.drum-key svg{width:100%;max-width:88px;height:auto;display:block;margin:auto;background:white;border-radius:3px}
-.drum-key figcaption{font-size:11px;font-weight:700;color:var(--ink);line-height:1.25}
-@media(max-width:620px){.drum-key-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.drum-key-staff{overflow-x:auto;background:white;border:1px solid var(--border);border-radius:5px;margin:7px 0 4px}.drum-key-staff svg{display:block;width:100%;min-width:600px;height:auto;background:white}.mic-panel #mic-check[aria-checked=true]{background:var(--accent-deep);color:white}.mic-panel #mic-check[aria-checked=false]{background:var(--panel);color:var(--ink);border:1px solid var(--border)}
