@@ -52,19 +52,19 @@ function render(){
  change()
 }
 // One shared percussion staff map: the exercise and reference use the same positions.
-const STAFF_Y={crash:34,hat:38,ride:42,tom:46,tom2:50,snare:54,tom3:62,kick:70,pedal:78};
+const STAFF_Y={crash:34,hat:38,openHat:38,ride:42,tom:46,tom2:50,snare:54,tom3:62,kick:70,pedal:78};
 function drumHead(kind,x,y){
  const color='#172940';
- if(['hat','ride','crash','pedal'].includes(kind)){
-  return (kind==='crash'?'<path d="M'+(x-9)+' '+y+' H'+(x+9)+'" stroke="'+color+'" stroke-width="1"/>':'')+'<text x="'+x+'" y="'+y+'" font-size="32" font-family="AnthemBravura" text-anchor="middle" fill="'+color+'">&#xE0A9;</text>';
+ if(['hat','openHat','ride','crash','pedal'].includes(kind)){
+  return (kind==='crash'?'<path d="M'+(x-9)+' '+y+' H'+(x+9)+'" stroke="'+color+'" stroke-width="1"/>':'')+'<text x="'+x+'" y="'+y+'" font-size="32" font-family="AnthemBravura" text-anchor="middle" fill="'+color+'">&#xE0A9;</text>'+(kind==='openHat'?'<circle cx="'+x+'" cy="'+(y-11)+'" r="3" stroke="'+color+'" stroke-width="1.2" fill="none"/>':'');
  }
  return '<text x="'+x+'" y="'+y+'" font-size="32" font-family="AnthemBravura" text-anchor="middle" fill="'+color+'">&#xE0A4;</text>';
 }
 function drumKey(){
- const items=[['kick','Kick'],['snare','Snare'],['tom','Tom 1'],['tom2','Tom 2'],['tom3','Tom 3'],['hat','Hi-hat'],['ride','Ride'],['crash','Crash'],['pedal','Hi-hat pedal']];
- const W=760,start=78,step=78;
- const staff='<svg viewBox="0 0 '+W+' 108" role="img" aria-label="Percussion staff key: kick, snare, tom one, tom two, tom three, hi-hat, ride, crash and hi-hat pedal"><g fill="none" stroke="#172940" stroke-width="1">'+[42,50,58,66,74].map(y=>'<path d="M12 '+y+' H748"/>').join('')+'</g><g fill="#172940"><rect x="20" y="47" width="4" height="22"/><rect x="28" y="47" width="4" height="22"/></g>'+items.map(([kind,label],i)=>{const x=start+i*step;return drumHead(kind,x,STAFF_Y[kind])+'<text x="'+x+'" y="99" text-anchor="middle" font-size="12" font-weight="650" fill="#172940">'+label+'</text>'}).join('')+'</svg>';
- return '<div class="drum-key-staff" tabindex="0" aria-label="Scroll the percussion notation key if needed">'+staff+'</div><p class="legend">Each position identifies the instrument. Other drum charts may use slightly different conventions.</p>';
+ const items=[['kick','Kick'],['snare','Snare'],['tom','Tom 1'],['tom2','Tom 2'],['tom3','Tom 3'],['hat','Closed hi-hat'],['openHat','Open hi-hat'],['pedal','Foot hi-hat'],['ride','Ride'],['crash','Crash']];
+ const W=856,start=78,step=82;
+ const staff='<svg viewBox="0 0 '+W+' 108" role="img" aria-label="Percussion staff key: kick, snare, tom one, tom two, tom three, closed hi-hat, open hi-hat, foot hi-hat, ride and crash"><g fill="none" stroke="#172940" stroke-width="1">'+[42,50,58,66,74].map(y=>'<path d="M12 '+y+' H844"/>').join('')+'</g><g fill="#172940"><rect x="20" y="47" width="4" height="22"/><rect x="28" y="47" width="4" height="22"/></g>'+items.map(([kind,label],i)=>{const x=start+i*step;return drumHead(kind,x,STAFF_Y[kind])+'<text x="'+x+'" y="99" text-anchor="middle" font-size="12" font-weight="650" fill="#172940">'+label+'</text>'}).join('')+'</svg>';
+ return '<div class="drum-key-staff" tabindex="0" aria-label="Scroll the percussion notation key if needed">'+staff+'</div><p class="legend">Closed and open hi-hat are stick hits; the small circle means open. Foot hi-hat means press the pedal to make the sound. Other drum charts may use slightly different conventions.</p>';
 }
 function notationLegend(d){
  const hits=new Set(eventsFor(d).flatMap(e=>e.hits));
