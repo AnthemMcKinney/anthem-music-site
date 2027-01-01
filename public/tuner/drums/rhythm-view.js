@@ -8,7 +8,7 @@ export function initRhythmTrainer(mount){
  const style=document.createElement('style');
  style.textContent=`
  .rt{background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:11px;padding:12px;min-width:0}
- .rt h2{font-size:20px;margin:0 0 5px}.rt p{font-size:14px;line-height:1.4;margin:5px 0;color:var(--text)}
+ .rt h2{font-size:20px;margin:0 0 5px}.rt .rt-goal{font-size:15px;color:var(--ink);margin:4px 0 5px}.rt .rt-step{margin:12px 0 5px;color:var(--ink)}.rt p{font-size:14px;line-height:1.4;margin:5px 0;color:var(--text)}
  .rt-chooser{margin:10px 0;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--soft)}.rt-chooser summary{cursor:pointer;font-weight:750;font-size:14px;padding:3px}.rt-selected{display:block;font-size:12px;color:var(--text);margin:4px 0}.rt-patterns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}.rt-patterns button{display:grid;gap:3px;min-width:0;text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--border);padding:7px}.rt-patterns button[aria-pressed=true]{border:2px solid var(--accent);box-shadow:inset 0 -2px var(--accent)}.rt-patterns strong{font-size:12px;line-height:1.2}.rt-patterns svg{width:88%;max-width:248px;height:auto;display:block;justify-self:center;background:white;border-radius:4px}.rt-patterns .rt-phrase-preview{display:flex;justify-content:center;align-items:center;gap:5px;min-width:0;width:100%}.rt-patterns .rt-two-bar{grid-column:1/-1}.rt-patterns .rt-phrase-preview svg{width:44%;min-width:0;flex:0 1 248px}.rt-patterns small{font-size:11px;color:var(--text)}@media(max-width:620px){.rt-patterns{grid-template-columns:repeat(2,minmax(0,1fr))}}
  .rt-meta,.rt-status{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;margin:8px 0}
  .rt-controls,.rt-pages,.rt-result-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:9px 0}.rt button{min-height:42px;padding:6px;font-size:13px}
@@ -30,19 +30,19 @@ export function initRhythmTrainer(mount){
  `;
  mount.append(style);
  const panel=document.createElement('section');panel.className='rt';
- panel.innerHTML=`<h2>Rhythm Trainer</h2><p>Read the rhythm and play each written note. Keep counting through rests.</p>
- <details class="rt-chooser" open><summary>Choose an exercise <span class="rt-selected"></span></summary><div class="rt-patterns" aria-label="Choose rhythm by notation"></div></details>
+ panel.innerHTML=`<h2>Rhythm Trainer</h2><p class="rt-goal"><strong>Tighten your rhythm and build a steady sense of time.</strong></p><p>Good timing matters on every instrument. Practice reading rhythms and see how closely you stay with the beat.</p>
+ <details class="rt-chooser" open><summary>1. Choose a rhythm <span class="rt-selected"></span></summary><div class="rt-patterns" aria-label="Choose rhythm by notation"></div></details>
  <p class="rt-description"></p><div class="rt-meta"><span class="rt-tempo"></span><span>4/4 · 4-bar test</span></div>
- <div class="rt-inputs" role="group" aria-label="Rhythm input"><button type="button" class="rt-input-tap" aria-pressed="true">Tap / Spacebar</button><button type="button" class="rt-input-mic" aria-pressed="false">Microphone (beta)</button></div>
+ <p class="rt-step"><strong>2. Choose how to play</strong></p><div class="rt-inputs" role="group" aria-label="Rhythm input"><button type="button" class="rt-input-tap" aria-pressed="true">Tap / Spacebar</button><button type="button" class="rt-input-mic" aria-pressed="false">Microphone (beta)</button></div>
  <p class="rt-input-hint"></p><div class="rt-mic-panel" hidden><p>Wear headphones so the app’s own click and guide don’t trigger the microphone. Tap a desk, clap or strike a drum. Audio stays on your device; nothing is recorded.</p><label>Sensitivity <select class="rt-sensitivity"><option value=".018">High</option><option value=".035" selected>Normal</option><option value=".075">Low</option></select></label><meter class="rt-level" min="0" max="1" value="0"></meter><p class="rt-mic-status" role="status">Microphone off</p></div>
- <div class="rt-controls"><button class="rt-demo">Listen / Practice</button><button class="rt-start">Start test</button><button class="rt-stop" disabled>Stop</button></div>
+ <p class="rt-step"><strong>3. Practice, then test your timing</strong></p><p>Play each written note and count through the rests. Practice along with the guide until you feel ready. Start a test to see how accurately you can play four measures with the metronome alone.</p><div class="rt-controls"><button class="rt-demo">Listen / Practice</button><button class="rt-start">Start test</button><button class="rt-stop" disabled>Stop</button></div>
  <div class="rt-status"><div class="rt-state"><div class="rt-count" hidden><span>1</span></div><span class="rt-status-text" role="status">Ready</span></div><span class="rt-extra" hidden>Extra: 0</span></div>
  <progress class="rt-progress" value="0" max="16" aria-label="Test progress"></progress>
  <div class="rt-score" aria-label="Rhythm notation"></div><button class="rt-tap" disabled>Tap / press Spacebar</button><div class="rt-mic-indicator" hidden>Play a short, clear sound</div>
  <div class="rt-pages" hidden><button class="rt-prev">Previous 4</button><span class="rt-page">Bars 1–4</span><button class="rt-next">Next 4</button></div>
  <p class="rt-legend"><span class="rt-good-label">●</span> on time · <span class="rt-bad-label">●</span> missed/off time · extra inputs shown separately.</p>
  <div class="rt-result" hidden aria-live="polite"></div>
- <details><summary>How scores work</summary><p>Listen / Practice loops four measures with a guide and live red/green timing feedback until you press Stop. No grade is given. Start test plays a four-beat count-in, then the metronome alone for exactly four measures and gives a score. Use the selected input only: tap the button or press Spacebar, or use the microphone with headphones. Play each note, not the rests. The timing window is approximately ±120 ms. The final guitar exercise repeats a two-measure phrase twice. The score measures timing, not sticking or dynamics.</p></details>`;
+ <details><summary>How testing works</summary><p>Listen / Practice loops four measures with a guide and live red/green timing feedback until you press Stop. No grade is given. Start test plays a four-beat count-in, then the metronome alone for exactly four measures and gives a score. Use the selected input only: tap the button or press Spacebar, or use the microphone with headphones. Play each note, not the rests. The timing window is approximately ±120 ms. The final guitar exercise repeats a two-measure phrase twice. The score measures timing, not sticking or dynamics.</p></details>`;
  mount.append(panel);
  const $=s=>panel.querySelector(s),chooser=$('.rt-chooser'),picker=$('.rt-patterns'),score=$('.rt-score'),result=$('.rt-result'),tap=$('.rt-tap'),count=$('.rt-count');
  const TEST_BARS=4,owner={};
@@ -105,7 +105,7 @@ export function initRhythmTrainer(mount){
  }
  function updateInput(){
   const mic=input==='mic';$('.rt-input-tap').setAttribute('aria-pressed',String(!mic));$('.rt-input-mic').setAttribute('aria-pressed',String(mic));$('.rt-mic-panel').hidden=!mic;tap.hidden=mic;$('.rt-mic-indicator').hidden=!mic;
-  $('.rt-input-hint').textContent=mic?'Microphone: strike a drum, tap a surface or clap on each written note.':'On a computer, press Spacebar or click the large button. On a phone or tablet, tap the large button once per note.';
+  $('.rt-input-hint').textContent=mic?'At a drum kit? Enable your microphone when prompted, then play each note. You can also tap a surface or clap.':'No instrument or microphone needed. On a computer, press Spacebar or click the large button. On a phone or tablet, tap the large button once per note.';
  }
  function makeBuffer(beats,beat,guide){
   const data=new Float32Array(Math.round(beats*beat*RATE));
