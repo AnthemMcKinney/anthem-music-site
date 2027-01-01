@@ -2,7 +2,7 @@ import {objectives,eventsFor,scoreHits,defaultTempo} from './curriculum.js?v=14'
 import {RATE,mix,wave} from './audio.js?v=14';
 import {engravedRest} from './rest-glyphs.js?v=1';
 import {matchOnset,markState} from './feedback.js';
-import {initRhythmTrainer} from './rhythm-view.js?v=11';
+import {initRhythmTrainer} from './rhythm-view.js?v=12';
 export async function initDrumsView(host){
  const root=host.attachShadow({mode:"open"});
  const style=document.createElement("link");style.rel="stylesheet";style.href=new URL("./style.css?v=19",import.meta.url);
