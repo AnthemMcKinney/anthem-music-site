@@ -8,7 +8,7 @@ export function initRhythmTrainer(mount){
  const style=document.createElement('style');
  style.textContent=`
  .rt{background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:11px;padding:12px;min-width:0}
- .rt h2{font-size:20px;margin:0 0 5px}.rt .rt-goal{font-size:15px;color:var(--ink);margin:4px 0 5px}.rt .rt-step{margin:12px 0 5px;color:var(--ink)}.rt p{font-size:14px;line-height:1.4;margin:5px 0;color:var(--text)}
+ .rt h2{font-size:20px;margin:0 0 5px}.rt .rt-goal{font-size:15px;color:var(--ink);margin:4px 0 5px}.rt .rt-step,.rt-chooser summary{font-size:14px;font-weight:750;color:var(--ink);line-height:1.35}.rt .rt-step{margin:12px 0 5px;background:var(--soft);border:1px solid var(--border);border-radius:8px;padding:8px 10px}.rt-inputs button small{display:block;font-weight:500;font-size:11px;line-height:1.25;margin-top:3px}.rt-mic-toggle{background:var(--nav);color:white;min-width:150px}.rt-mic-toggle[aria-pressed=true]{background:var(--accent-deep);color:white}.rt-mic-options{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}.rt p{font-size:14px;line-height:1.4;margin:5px 0;color:var(--text)}
  .rt-chooser{margin:10px 0;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--soft)}.rt-chooser summary{cursor:pointer;font-weight:750;font-size:14px;padding:3px}.rt-selected{display:block;font-size:12px;color:var(--text);margin:4px 0}.rt-patterns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}.rt-patterns button{display:grid;gap:3px;min-width:0;text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--border);padding:7px}.rt-patterns button[aria-pressed=true]{border:2px solid var(--accent);box-shadow:inset 0 -2px var(--accent)}.rt-patterns strong{font-size:12px;line-height:1.2}.rt-patterns svg{width:88%;max-width:248px;height:auto;display:block;justify-self:center;background:white;border-radius:4px}.rt-patterns .rt-phrase-preview{display:flex;justify-content:center;align-items:center;gap:5px;min-width:0;width:100%}.rt-patterns .rt-two-bar{grid-column:1/-1}.rt-patterns .rt-phrase-preview svg{width:44%;min-width:0;flex:0 1 248px}.rt-patterns small{font-size:11px;color:var(--text)}@media(max-width:620px){.rt-patterns{grid-template-columns:repeat(2,minmax(0,1fr))}}
  .rt-meta,.rt-status{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;margin:8px 0}
  .rt-controls,.rt-pages,.rt-result-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:9px 0}.rt button{min-height:42px;padding:6px;font-size:13px}
@@ -33,8 +33,8 @@ export function initRhythmTrainer(mount){
  panel.innerHTML=`<h2>Rhythm Trainer</h2><p class="rt-goal"><strong>Tighten your rhythm and build a steady sense of time.</strong></p><p>Good timing matters on every instrument. Practice reading rhythms and see how closely you stay with the beat.</p>
  <details class="rt-chooser" open><summary>1. Choose a rhythm <span class="rt-selected"></span></summary><div class="rt-patterns" aria-label="Choose rhythm by notation"></div></details>
  <p class="rt-description"></p><div class="rt-meta"><span class="rt-tempo"></span><span>4/4 · 4-bar test</span></div>
- <p class="rt-step"><strong>2. Choose how to play</strong></p><div class="rt-inputs" role="group" aria-label="Rhythm input"><button type="button" class="rt-input-tap" aria-pressed="true">Tap / Spacebar</button><button type="button" class="rt-input-mic" aria-pressed="false">Microphone (beta)</button></div>
- <p class="rt-input-hint"></p><div class="rt-mic-panel" hidden><p>Wear headphones so the app’s own click and guide don’t trigger the microphone. Tap a desk, clap or strike a drum. Audio stays on your device; nothing is recorded.</p><label>Sensitivity <select class="rt-sensitivity"><option value=".018">High</option><option value=".035" selected>Normal</option><option value=".075">Low</option></select></label><meter class="rt-level" min="0" max="1" value="0"></meter><p class="rt-mic-status" role="status">Microphone off</p></div>
+ <p class="rt-step"><strong>2. Choose how to play</strong></p><div class="rt-inputs" role="group" aria-label="Rhythm input"><button type="button" class="rt-input-tap" aria-pressed="true">Tap / Spacebar<small>Computer, phone or tablet</small></button><button type="button" class="rt-input-mic" aria-pressed="false">Microphone<small>Drum kit or audible taps</small></button></div>
+ <p class="rt-input-hint"></p><div class="rt-mic-panel" hidden><p>Turn on the microphone and play a drum, clap or tap a surface. Keep speaker volume moderate. Headphones are optional; use Visual only if the guide causes extra hits. Nothing is recorded.</p><button type="button" class="rt-mic-toggle" aria-pressed="false">Enable microphone</button><div class="rt-mic-options"><label>Guide <select class="rt-mic-guide"><option value="audio">Sound + visual</option><option value="visual">Visual only</option></select></label><label>Sensitivity <select class="rt-sensitivity"><option value=".018">High</option><option value=".035" selected>Normal</option><option value=".075">Low</option></select></label></div><meter class="rt-level" min="0" max="1" value="0"></meter><p class="rt-mic-status" role="status">Microphone off</p></div>
  <p class="rt-step"><strong>3. Practice, then test your timing</strong></p><p>Play each written note and count through the rests. Practice along with the guide until you feel ready. Start a test to see how accurately you can play four measures with the metronome alone.</p><div class="rt-controls"><button class="rt-demo">Listen / Practice</button><button class="rt-start">Start test</button><button class="rt-stop" disabled>Stop</button></div>
  <div class="rt-status"><div class="rt-state"><div class="rt-count" hidden><span>1</span></div><span class="rt-status-text" role="status">Ready</span></div><span class="rt-extra" hidden>Extra: 0</span></div>
  <progress class="rt-progress" value="0" max="16" aria-label="Test progress"></progress>
@@ -42,11 +42,11 @@ export function initRhythmTrainer(mount){
  <div class="rt-pages" hidden><button class="rt-prev">Previous 4</button><span class="rt-page">Bars 1–4</span><button class="rt-next">Next 4</button></div>
  <p class="rt-legend"><span class="rt-good-label">●</span> on time · <span class="rt-bad-label">●</span> missed/off time · extra inputs shown separately.</p>
  <div class="rt-result" hidden aria-live="polite"></div>
- <details><summary>How testing works</summary><p>Listen / Practice loops four measures with a guide and live red/green timing feedback until you press Stop. No grade is given. Start test plays a four-beat count-in, then the metronome alone for exactly four measures and gives a score. Use the selected input only: tap the button or press Spacebar, or use the microphone with headphones. Play each note, not the rests. The timing window is approximately ±120 ms. The final guitar exercise repeats a two-measure phrase twice. The score measures timing, not sticking or dynamics.</p></details>`;
+ <details><summary>How testing works</summary><p>Listen / Practice loops four measures with a guide and live red/green timing feedback until you press Stop. No grade is given. Start test plays a four-beat count-in, then the metronome alone for exactly four measures and gives a score. Use the selected input only: tap the button or press Spacebar, or use the microphone. Headphones are optional; choose Visual only if sound from the app produces false hits. Play each note, not the rests. The timing window is approximately ±120 ms. The final guitar exercise repeats a two-measure phrase twice. The score measures timing, not sticking or dynamics.</p></details>`;
  mount.append(panel);
  const $=s=>panel.querySelector(s),chooser=$('.rt-chooser'),picker=$('.rt-patterns'),score=$('.rt-score'),result=$('.rt-result'),tap=$('.rt-tap'),count=$('.rt-count');
  const TEST_BARS=4,owner={};
- let exercise=rhythms[0],events=rhythmEvents(exercise),page=0,session=null,audio=null,nodes=[],raf=0,serial=0,review=null,active=false,input='tap',stream=null,micSource=null,detector=null,micMute=null;
+ let exercise=rhythms[0],events=rhythmEvents(exercise),page=0,session=null,audio=null,nodes=[],raf=0,serial=0,review=null,active=false,input='tap',stream=null,micSource=null,detector=null,micMute=null,micStarting=false;
  const ink='#172940';
  function measureSVG(ex,exEvents,bar,preview=false){
    // Compact previews use closer rhythmic spacing, never non-uniform scaling.
@@ -58,9 +58,8 @@ export function initRhythmTrainer(mount){
      const x=left+(b+(e.duration===1?.5:e.part*.5+.25))*dx, width=dx*e.duration,x0=x-width/2+2;
      svg+='<g class="rt-note" data-time="'+e.time+'" data-rest="'+e.rest+'" data-duration="'+e.duration+'"><rect class="rt-mark" x="'+x0+'" y="4" width="'+(width-4)+'" height="94" rx="3"/>';
      if(e.rest){
-      // Conventional zig-zag quarter rest and flagged eighth rest.
-      if(e.duration===1)svg+='<path d="M'+(x-3)+' 32 l8 11 -7 7 8 11 -8 -3 q-6 0 -4 6 l5 4" fill="none" stroke="'+ink+'" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>';
-      else svg+='<circle cx="'+(x-4)+'" cy="41" r="3.5" fill="'+ink+'"/><path d="M'+(x-4)+' 41 q7 7 12 2 l-8 22" fill="none" stroke="'+ink+'" stroke-width="2.5" stroke-linecap="round"/>';
+      // SMuFL Bravura engraved quarter and eighth rests.
+      svg+='<text x="'+x+'" y="51" text-anchor="middle" font-family="AnthemBravura" font-size="32" fill="'+ink+'">'+(e.duration===1?'&#xE4E5;':'&#xE4E6;')+'</text>';
      }else{
       svg+='<ellipse cx="'+x+'" cy="47" rx="5.8" ry="4.0" transform="rotate(-17 '+x+' 47)" fill="'+ink+'"/><path d="M'+(x+5)+' 47 V21" stroke="'+ink+'" stroke-width="1.7"/>';
       if(e.duration===.5){if(cell==='EE'&&e.part===0)svg+='<path d="M'+(x+5)+' 21 h'+(dx*.5)+'" stroke="'+ink+'" stroke-width="4"/>';else if(cell!=='EE')svg+='<path d="M'+(x+5)+' 21 q15 8 8 18" fill="none" stroke="'+ink+'" stroke-width="2.8"/>'}
@@ -88,14 +87,14 @@ export function initRhythmTrainer(mount){
    el.classList.toggle('rt-good',state==='good');el.classList.toggle('rt-miss',state==='miss');
   }
  }
- function release(){
+ function release(keepMic=false){
   serial++;cancelAnimationFrame(raf);raf=0;session=null;
   for(const node of nodes){node.onended=null;try{node.stop()}catch{}try{node.disconnect()}catch{}}nodes=[];
-  if(detector){detector.onaudioprocess=null;try{detector.disconnect()}catch{}detector=null}if(micSource){try{micSource.disconnect()}catch{}micSource=null}if(micMute){try{micMute.disconnect()}catch{}micMute=null}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+  if(!keepMic){micStarting=false;if(detector){detector.onaudioprocess=null;try{detector.disconnect()}catch{}detector=null}if(micSource){try{micSource.disconnect()}catch{}micSource=null}if(micMute){try{micMute.disconnect()}catch{}micMute=null}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
   releasePlayback(owner);if(audio){audio.onstatechange=null;audio.close().catch(()=>{});audio=null}
-  try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch{}
+  try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch{}$('.rt-mic-toggle').setAttribute('aria-pressed','false');$('.rt-mic-toggle').textContent='Enable microphone';}
   picker.querySelectorAll('button').forEach(b=>b.disabled=false);$('.rt-demo').disabled=false;$('.rt-start').disabled=false;$('.rt-stop').disabled=true;tap.disabled=true;count.hidden=true;
-  $('.rt-prev').disabled=page===0;$('.rt-next').disabled=page===lastPage();$('.rt-input-tap').disabled=false;$('.rt-input-mic').disabled=false;$('.rt-mic-status').textContent='Microphone off';$('.rt-level').value=0;
+  $('.rt-prev').disabled=page===0;$('.rt-next').disabled=page===lastPage();$('.rt-input-tap').disabled=false;$('.rt-input-mic').disabled=false;if(!keepMic){$('.rt-mic-status').textContent='Microphone off';$('.rt-level').value=0}$('.rt-mic-toggle').disabled=false;$('.rt-mic-guide').disabled=false;
  }
  function reset(){
   release();review=null;page=0;result.hidden=true;$('.rt-progress').max=16;$('.rt-progress').value=0;$('.rt-extra').hidden=true;$('.rt-status-text').textContent='Ready';
@@ -105,7 +104,7 @@ export function initRhythmTrainer(mount){
  }
  function updateInput(){
   const mic=input==='mic';$('.rt-input-tap').setAttribute('aria-pressed',String(!mic));$('.rt-input-mic').setAttribute('aria-pressed',String(mic));$('.rt-mic-panel').hidden=!mic;tap.hidden=mic;$('.rt-mic-indicator').hidden=!mic;
-  $('.rt-input-hint').textContent=mic?'At a drum kit? Enable your microphone when prompted, then play each note. You can also tap a surface or clap.':'No instrument or microphone needed. On a computer, press Spacebar or click the large button. On a phone or tablet, tap the large button once per note.';
+  $('.rt-input-hint').textContent=mic?'At a drum kit? Choose Enable microphone, then play each note. You can also clap or tap a surface.':'No instrument or microphone needed. On a computer, press Spacebar or click the large button. On a phone or tablet, tap the large button once per note.';
  }
  function makeBuffer(beats,beat,guide){
   const data=new Float32Array(Math.round(beats*beat*RATE));
@@ -124,14 +123,29 @@ export function initRhythmTrainer(mount){
   micSource=audio.createMediaStreamSource(st);detector=audio.createScriptProcessor(256,1,1);micMute=audio.createGain();micMute.gain.value=0;micSource.connect(detector);detector.connect(micMute);micMute.connect(audio.destination);
   let floor=.002,prev=0,last=-1000,lastMeter=0;
   detector.onaudioprocess=e=>{
-   if(token!==serial||!audio)return;
+   if(stream!==st||!audio)return;
    const v=e.inputBuffer.getChannelData(0);let peak=0,sum=0;for(const x of v){peak=Math.max(peak,Math.abs(x));sum+=x*x}const rms=Math.sqrt(sum/v.length),now=audio.currentTime,threshold=Number($('.rt-sensitivity').value)||.035;
    if(now-lastMeter>.075){$('.rt-level').value=Math.min(1,peak*2);lastMeter=now}
    if(rms>Math.max(threshold,4*floor)&&rms>Math.max(prev*1.45,prev+.008)&&now-last>.075){last=now;$('.rt-mic-status').textContent='Sound detected';hit('mic',heardTime()-v.length/audio.sampleRate*.5);}
-   else if(now-last>.3){floor=.98*floor+.02*Math.min(rms,threshold);$('.rt-mic-status').textContent='Listening for your rhythm'}
+   else if(now-last>.3){floor=.98*floor+.02*Math.min(rms,threshold);$('.rt-mic-status').textContent='Microphone on · listening'}
    prev=rms;
   };
-  $('.rt-mic-status').textContent='Listening for your rhythm';return true;
+  $('.rt-mic-status').textContent='Microphone on · play a sound';$('.rt-mic-toggle').setAttribute('aria-pressed','true');$('.rt-mic-toggle').textContent='Microphone on · turn off';return true;
+ }
+ async function toggleMic(){
+  if(input!=='mic')return;
+  if(stream||micStarting){stopPractice('Microphone off');return;}
+  if(!navigator.mediaDevices?.getUserMedia){$('.rt-mic-status').textContent='Microphone unavailable. Choose Tap / Spacebar.';return;}
+  const token=serial;micStarting=true;$('.rt-mic-toggle').textContent='Cancel microphone';$('.rt-mic-status').textContent='Allow microphone access…';
+  try{
+   const A=window.AudioContext||window.webkitAudioContext;if(!A)throw Error('Audio unavailable');
+   audio=new A({latencyHint:'interactive'});const ready=unlockAudioContext(audio,owner);
+   const pending=navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false}});
+   pending.then(st=>{if(token!==serial)st.getTracks().forEach(t=>t.stop());else stream=st},()=>{});pending.catch(()=>{});
+   await ready;if(token!==serial)return;
+   if(!await setupMic(pending,token)){if(token!==serial)return;throw Error('Microphone unavailable');}
+  }catch(e){if(token===serial){release();$('.rt-mic-status').textContent='Could not enable the microphone. Check permission and try again.'}}
+  finally{if(token===serial)micStarting=false}
  }
  function heardTime(){
   const t=audio?.getOutputTimestamp?.(),now=performance.now();
@@ -149,31 +163,24 @@ export function initRhythmTrainer(mount){
   release();notation(page);$('.rt-status-text').textContent=message;
  }
  async function start(mode){
-  release();review=null;page=0;notation(0);result.hidden=true;$('.rt-progress').value=0;$('.rt-extra').hidden=false;$('.rt-extra').textContent='Extra: 0';
-  const token=serial,source=input;chooser.open=false;picker.querySelectorAll('button').forEach(b=>b.disabled=true);$('.rt-demo').disabled=true;$('.rt-start').disabled=true;$('.rt-stop').disabled=false;$('.rt-input-tap').disabled=true;$('.rt-input-mic').disabled=true;$('.rt-prev').disabled=true;$('.rt-next').disabled=true;$('.rt-status-text').textContent='Preparing audio…';
+  if(input==='mic'&&(!stream||stream.active===false||micStarting||!detector)){ $('.rt-status-text').textContent='Enable microphone first, then choose Practice or Test.';$('.rt-mic-toggle').focus({preventScroll:true});return;}
+  const micEnabled=input==='mic';release(micEnabled);review=null;page=0;notation(0);result.hidden=true;$('.rt-progress').value=0;$('.rt-extra').hidden=false;$('.rt-extra').textContent='Extra: 0';
+  const token=serial,source=input;chooser.open=false;picker.querySelectorAll('button').forEach(b=>b.disabled=true);$('.rt-demo').disabled=true;$('.rt-start').disabled=true;$('.rt-stop').disabled=false;$('.rt-input-tap').disabled=true;$('.rt-input-mic').disabled=true;$('.rt-mic-guide').disabled=true;$('.rt-prev').disabled=true;$('.rt-next').disabled=true;$('.rt-status-text').textContent='Preparing audio…';
   try{
    const A=window.AudioContext||window.webkitAudioContext;if(!A)throw Error('Audio is not available in this browser.');
-   audio=new A({latencyHint:'interactive'});
-   // Start the shared audio unlock synchronously from the user's Play gesture.
-   const ready=unlockAudioContext(audio,owner);
-   let micPending=null;
-   if(source==='mic'){
-    if(!navigator.mediaDevices?.getUserMedia){ready.catch(()=>{});throw Error('Microphone unavailable. Choose Tap / Spacebar.')}
-    micPending=navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false}});
-    micPending.then(st=>{if(token!==serial)st.getTracks().forEach(t=>t.stop());else stream=st},()=>{});
-    micPending.catch(()=>{});
-   }
-   await ready;if(token!==serial)return;
-   if(micPending){$('.rt-status-text').textContent='Allow microphone access…';if(!await setupMic(micPending,token)){if(token!==serial)return;throw Error('Microphone could not start.')}if(token!==serial)return;}
+   if(!micEnabled){audio=new A({latencyHint:'interactive'});await unlockAudioContext(audio,owner);}
+   else if(audio.state!=='running'){let timer;try{await Promise.race([audio.resume(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Audio did not resume.')),4000)})])}finally{clearTimeout(timer)}}
+   if(token!==serial)return;
+   if(!audio||audio.state!=='running')throw Error('Audio not ready. Try again.');
+   const audible=!micEnabled||$('.rt-mic-guide').value!=='visual';
    const bars=TEST_BARS,beat=60/exercise.bpm,countin=4*beat,duration=bars*4*beat;
-   const countBuffer=makeBuffer(4,beat,false),body=makeBuffer(bars*4,beat,mode==='demo');
+   const countBuffer=audible?makeBuffer(4,beat,false):null,body=audible?makeBuffer(bars*4,beat,mode==='demo'):null;
    const notes=events.filter(e=>!e.rest&&e.bar<bars),targets=notes.map(e=>e.time*beat),targetIndex=new Map(notes.map((e,i)=>[e.time,i]));
    // Derive the display and input clock from the scheduled audio start, not the click event.
    const playAt=audio.currentTime+.25,tolerance=rhythmTolerance(beat);
    session={mode,source,bars,beat,countin,duration,total:countin+duration,playAt,targets,targetIndex,marks:new Map(),hits:[],extra:0,tolerance,cycle:0};
    tap.disabled=source!=='tap';if(source==='tap')tap.focus({preventScroll:true});
-   playBuffer(countBuffer,playAt);const main=playBuffer(body,playAt+countin,mode==='demo');
-   if(mode==='test')main.onended=()=>{if(token===serial&&session&&heardTime()-session.playAt>=session.total)finish()};
+   if(audible){playBuffer(countBuffer,playAt);const main=playBuffer(body,playAt+countin,mode==='demo');if(mode==='test')main.onended=()=>{if(token===serial&&session&&heardTime()-session.playAt>=session.total)finish()};}
    audio.onstatechange=()=>{if(token===serial&&session&&audio?.state!=='running')stopPractice('Audio interrupted · start again')};
    raf=requestAnimationFrame(frame);
   }catch(e){if(token===serial){release();$('.rt-status-text').textContent=source==='mic'?'Could not start audio or microphone. Allow access or choose Tap / Spacebar.':(e?.message||'Audio unavailable. Tap Start again.')}}
@@ -203,12 +210,12 @@ export function initRhythmTrainer(mount){
   result.hidden=false;$('.rt-retry').onclick=()=>start('test');$('.rt-review-btn').onclick=()=>{page=0;notation(0);score.scrollIntoView({block:'nearest'})};notation(page);result.scrollIntoView({block:'nearest'});
  }
  picker.innerHTML=rhythms.map(r=>{const ev=rhythmEvents(r),two=r.phraseLength===2;return '<button class="'+(two?'rt-two-bar':'')+'" data-exercise="'+r.id+'" aria-label="Exercise '+r.id+' · '+r.title+'" aria-pressed="false"><strong>'+String(r.id).padStart(2,'0')+' · '+r.title+'</strong>'+(two?'<div class="rt-phrase-preview">'+measureSVG(r,ev,0,true)+measureSVG(r,ev,1,true)+'</div>':measureSVG(r,ev,0,true))+'<small>'+r.bpm+' BPM'+(two?' · 2-bar phrase':'')+'</small></button>';}).join('');
- picker.querySelectorAll('button').forEach(b=>b.onclick=()=>{exercise=rhythms[+b.dataset.exercise-1];reset();chooser.open=false;panel.scrollIntoView({block:'nearest'})});$('.rt-demo').onclick=()=>start('demo');$('.rt-start').onclick=()=>start('test');$('.rt-stop').onclick=()=>stopPractice();$('.rt-input-tap').onclick=()=>{input='tap';reset();updateInput()};$('.rt-input-mic').onclick=()=>{input='mic';reset();updateInput()};
+ picker.querySelectorAll('button').forEach(b=>b.onclick=()=>{exercise=rhythms[+b.dataset.exercise-1];reset();chooser.open=false;panel.scrollIntoView({block:'nearest'})});$('.rt-demo').onclick=()=>start('demo');$('.rt-start').onclick=()=>start('test');$('.rt-stop').onclick=()=>stopPractice();$('.rt-mic-toggle').onclick=toggleMic;$('.rt-input-tap').onclick=()=>{input='tap';reset();updateInput()};$('.rt-input-mic').onclick=()=>{input='mic';reset();updateInput()};
  $('.rt-prev').onclick=()=>{if(!session&&page>0)notation(--page)};$('.rt-next').onclick=()=>{if(!session&&page<lastPage())notation(++page)};
  tap.onpointerdown=e=>{e.preventDefault();hit()};tap.onclick=e=>{if(e.detail===0)hit()};
  function key(e){if(active&&session?.source==='tap'&&e.code==='Space'&&!e.repeat&&!['INPUT','SELECT','TEXTAREA','SUMMARY'].includes(mount.getRootNode().activeElement?.tagName)){e.preventDefault();hit()}}
  window.addEventListener('keydown',key);
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&session)stopPractice('Paused · not scored')});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&(session||stream||micStarting))stopPractice('Paused · not scored')});
  window.addEventListener('pagehide',release);
  reset();updateInput();
  return {show(on){active=on;if(!on){release();if(!review){notation(page);$('.rt-status-text').textContent='Ready'}}}};
